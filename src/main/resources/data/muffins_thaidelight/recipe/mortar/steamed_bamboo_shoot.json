@@ -1,0 +1,16 @@
+{
+  "type": "muffins_thaidelight:mortar",
+  "category": "misc",
+  "container": "#minecraft:leaves",
+  "group": "",
+  "ingredients": [
+    "muffins_thaidelight:bamboo_shoot",
+    "#c:foods/vegetables/chili_pepper",
+    "muffins_thaidelight:fermented_fish",
+    "#c:foods/cooked_meats"
+  ],
+  "result": {
+    "count": 3,
+    "id": "muffins_thaidelight:steamed_bamboo_shoot"
+  }
+}

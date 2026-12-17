@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "muffins_thaidelight:mango"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "muffins_thaidelight:mango_slice"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

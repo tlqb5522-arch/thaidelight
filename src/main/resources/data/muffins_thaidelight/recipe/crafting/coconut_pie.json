@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "muffins_thaidelight:coconut_slice",
+    "M": "#c:drinks/milk",
+    "P": "farmersdelight:pie_crust",
+    "S": "minecraft:sugar"
+  },
+  "pattern": [
+    "CCC",
+    "MMM",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:coconut_pie"
+  }
+}

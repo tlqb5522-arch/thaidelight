@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "muffins_thaidelight:pineapple_fried_rice_feast",
+        "state": {
+          "servings": "4"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "muffins_thaidelight:pineapple_fried_rice_feast"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

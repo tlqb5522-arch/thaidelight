@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "muffins_thaidelight:mango_slab",
+    "W": "muffins_thaidelight:mango_planks"
+  },
+  "pattern": [
+    "WWW",
+    "S S",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:mango_cabinet"
+  }
+}

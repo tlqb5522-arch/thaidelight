@@ -1,0 +1,16 @@
+{
+  "type": "muffins_thaidelight:mortar",
+  "category": "meals",
+  "container": "minecraft:bowl",
+  "group": "",
+  "ingredients": [
+    "#c:foods/vegetables/chili_pepper",
+    "farmersdelight:tomato",
+    "#c:foods/raw_papaya",
+    "muffins_thaidelight:fermented_fish"
+  ],
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:somtam_feast"
+  }
+}

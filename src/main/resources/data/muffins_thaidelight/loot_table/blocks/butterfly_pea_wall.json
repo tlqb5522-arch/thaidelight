@@ -1,0 +1,96 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "muffins_thaidelight:butterfly_pea_wall",
+                "state": {
+                  "down": "true"
+                }
+              },
+              "count": 1
+            },
+            {
+              "type": "minecraft:set_count",
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "muffins_thaidelight:butterfly_pea_wall",
+                "state": {
+                  "up": "true"
+                }
+              },
+              "count": 1
+            },
+            {
+              "type": "minecraft:set_count",
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "muffins_thaidelight:butterfly_pea_wall",
+                "state": {
+                  "north": "true"
+                }
+              },
+              "count": 1
+            },
+            {
+              "type": "minecraft:set_count",
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "muffins_thaidelight:butterfly_pea_wall",
+                "state": {
+                  "south": "true"
+                }
+              },
+              "count": 1
+            },
+            {
+              "type": "minecraft:set_count",
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "muffins_thaidelight:butterfly_pea_wall",
+                "state": {
+                  "west": "true"
+                }
+              },
+              "count": 1
+            },
+            {
+              "type": "minecraft:set_count",
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "muffins_thaidelight:butterfly_pea_wall",
+                "state": {
+                  "east": "true"
+                }
+              },
+              "count": 1
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            },
+            {
+              "type": "minecraft:set_count",
+              "add": true,
+              "count": -1
+            }
+          ],
+          "name": "muffins_thaidelight:butterfly_pea"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

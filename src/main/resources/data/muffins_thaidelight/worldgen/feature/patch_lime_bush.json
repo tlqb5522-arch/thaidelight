@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "muffins_thaidelight:lime_plant",
+    "properties": {
+      "age": "0",
+      "half": "lower"
+    }
+  }
+}

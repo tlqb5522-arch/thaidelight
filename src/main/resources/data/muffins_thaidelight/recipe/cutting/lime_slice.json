@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "muffins_thaidelight:lime"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "muffins_thaidelight:lime_slice"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

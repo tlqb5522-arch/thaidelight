@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "muffins_thaidelight:farmer/1/pepper_emerald",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:farmer/1/lime_emerald",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:farmer/1/papaya_emerald",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:farmer/1/raw_papaya_emerald",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:farmer/1/emerald_papaya_sapling",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:farmer/1/emerald_lime_sapling",
+      "required": false
+    }
+  ]
+}

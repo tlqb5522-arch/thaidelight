@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    "muffins_thaidelight:bamboo_shoot",
+    "#c:foods/vegetables/chili_pepper",
+    "muffins_thaidelight:fermented_fish",
+    "farmersdelight:pumpkin_slice",
+    "muffins_thaidelight:basil",
+    "minecraft:brown_mushroom"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:bamboo_shoot_soup"
+  }
+}

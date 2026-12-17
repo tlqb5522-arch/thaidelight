@@ -1,0 +1,14 @@
+{
+  "type": "muffins_thaidelight:mortar",
+  "category": "meals",
+  "container": "minecraft:bowl",
+  "group": "",
+  "ingredients": [
+    "muffins_thaidelight:basil",
+    "muffins_thaidelight:basil"
+  ],
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:pesto_sauce"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "muffins_thaidelight:coconut_pie"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 4,
+        "id": "muffins_thaidelight:coconut_pie_slice"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

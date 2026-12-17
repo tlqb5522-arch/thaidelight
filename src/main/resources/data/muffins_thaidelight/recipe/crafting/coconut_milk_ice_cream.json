@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "muffins_thaidelight:coconut_milk_bottle",
+    "minecraft:ice",
+    "minecraft:ice",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:coconut_milk_ice_cream"
+  }
+}

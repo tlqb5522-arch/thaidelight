@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "muffins_thaidelight:papaya_crate"
+  ],
+  "result": {
+    "count": 9,
+    "id": "muffins_thaidelight:papaya"
+  }
+}

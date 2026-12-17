@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "muffins_thaidelight:wandering_trader/papaya_sapling",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:wandering_trader/lime_sapling",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:wandering_trader/pepper_seeds",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:wandering_trader/durian_sapling",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:wandering_trader/mango_sapling",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:wandering_trader/coconut_sapling",
+      "required": false
+    }
+  ]
+}

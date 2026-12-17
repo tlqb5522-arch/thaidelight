@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:glass_bottle"
+  },
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredients": [
+    "#c:foods/raw_fish"
+  ],
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:fish_sauce_bottle"
+  }
+}

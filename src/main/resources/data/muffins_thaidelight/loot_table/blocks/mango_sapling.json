@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "muffins_thaidelight:mango_sapling"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

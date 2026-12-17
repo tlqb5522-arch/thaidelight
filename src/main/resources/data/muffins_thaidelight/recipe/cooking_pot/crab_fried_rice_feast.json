@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 0.35,
+  "group": "crab_fried_rice_feast",
+  "ingredients": [
+    "#muffins_thaidelight:flower_crab_meat",
+    "farmersdelight:rice",
+    "#c:eggs",
+    "minecraft:carrot",
+    "farmersdelight:onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:crab_fried_rice_feast"
+  }
+}

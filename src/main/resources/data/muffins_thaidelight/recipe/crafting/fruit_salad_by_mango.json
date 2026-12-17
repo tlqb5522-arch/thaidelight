@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/mango",
+    "minecraft:melon",
+    "minecraft:melon",
+    "#minecraft:fox_food",
+    "#minecraft:fox_food",
+    "farmersdelight:pumpkin_slice",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:fruit_salad"
+  }
+}

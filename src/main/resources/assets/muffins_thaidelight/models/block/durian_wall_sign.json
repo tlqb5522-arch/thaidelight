@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "muffins_thaidelight:block/durian_sign",
+    "particle": "muffins_thaidelight:block/durian_planks"
+  }
+}

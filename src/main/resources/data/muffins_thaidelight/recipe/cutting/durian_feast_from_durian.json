@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "muffins_thaidelight:durian"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "muffins_thaidelight:durian_slice_feast"
+      }
+    },
+    {
+      "item": {
+        "count": 3,
+        "id": "muffins_thaidelight:durian_peel"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

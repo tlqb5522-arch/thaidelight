@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "muffins_thaidelight:coconut_slice",
+    "farmersdelight:rice",
+    "minecraft:sugar",
+    "muffins_thaidelight:coconut_milk_bottle"
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 4,
+    "id": "muffins_thaidelight:khanom_babin"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:glass_bottle"
+  },
+  "experience": 0.35,
+  "ingredients": [
+    "muffins_thaidelight:butterfly_pea",
+    "muffins_thaidelight:butterfly_pea",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "count": 1,
+    "id": "muffins_thaidelight:butterfly_pea_tea"
+  }
+}
