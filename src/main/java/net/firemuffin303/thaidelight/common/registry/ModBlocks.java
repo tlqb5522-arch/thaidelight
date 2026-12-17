@@ -1,7 +1,6 @@
 package net.firemuffin303.thaidelight.common.registry;
 
 import net.firemuffin303.thaidelight.ThaiDelight;
-import net.firemuffin303.thaidelight.common.block.SackBlock;
 import net.firemuffin303.thaidelight.common.block.cauldron.CoconutCauldron;
 import net.firemuffin303.thaidelight.common.block.cauldron.CoconutMilkCauldron;
 import net.firemuffin303.thaidelight.common.block.cauldron.FermentedFishCauldronBlock;
@@ -62,11 +61,6 @@ public class ModBlocks {
 
     //Functional Block
     public static final RegistryHolder<Block> MORTAR = register("mortar",() -> new MortarBlock(blockProps().mapColor(MapColor.TERRACOTTA_RED).strength(0.5f,6.0f).noOcclusion().sound(SoundType.DECORATED_POT)));
-    public static final RegistryHolder<Block> SACK = register("sack",() -> new SackBlock(blockProps()
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .instrument(NoteBlockInstrument.BANJO)
-                    .strength(0.5F).sound(SoundType.GRASS)
-    ));
 
     //Crate
     public static final RegistryHolder<Block> LIME_CRATE = registerCrate("lime_crate");
@@ -545,10 +539,6 @@ public class ModBlocks {
     public static final RegistryHolder<Block> PINEAPPLE_FRIED_RICE_FEAST = register("pineapple_fried_rice_feast",createPineappleFeastBlock());
     public static final RegistryHolder<Block> DURIAN_SLICE_FEAST = register("durian_slice_feast",createDurianSliceFeastBlock());
 
-    public static void init(){
-        
-    }
-
     public static RegistryHolder<Block> registerCabinet(String id){
         RegistryHolder<Block> block = register(id, cabinetBlock(() -> blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
         CABINET.add(block);
@@ -561,9 +551,6 @@ public class ModBlocks {
         return block;
     }
 
-    public static RegistryHolder<Block> register(String id,Supplier<Block> block){
-        return BLOCK.register(id, block);
-    
     public static RegistryHolder<Block> register(String id, Supplier<Block> block) {
         return BLOCK.register(id, block);
     }

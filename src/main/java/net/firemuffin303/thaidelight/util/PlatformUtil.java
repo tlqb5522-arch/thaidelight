@@ -1,13 +1,9 @@
 package net.firemuffin303.thaidelight.util;
 
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.firemuffin303.thaidelight.common.registry.ModAttachments;
-import net.firemuffin303.thaidelight.network.ModLevelEventPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
@@ -72,9 +68,4 @@ public class PlatformUtil {
         entity.setAttached(ModAttachments.DURIAN_HEAT_TIME, Math.max(0, entity.getAttachedOrElse(ModAttachments.DURIAN_HEAT_TIME, 0) + value));
     }
 
-    public static void playDurianCatchSound(ServerLevel serverLevel, Vec3 vec3, BlockPos blockPos) {
-        for (ServerPlayer player : PlayerLookup.around(serverLevel, vec3, 32)) {
-            ServerPlayNetworking.send(player, new ModLevelEventPacket((byte) 1, blockPos));
-        }
-    }
 }

@@ -59,9 +59,6 @@ public class ModUtils {
         return (int) ((float)original * (rate + (rate * (0.6 * amp))  ) );
     }
 
-    public static void playDurianCatchingSound(ServerLevel serverLevel, Vec3 vec3, BlockPos blockPos){
-        PlatformUtil.playDurianCatchSound(serverLevel, vec3, blockPos);
-    }
 
     public static void durianHelmetThorns(LivingEntity victim, Entity attacker){
         ItemStack helmet = victim.getItemBySlot(EquipmentSlot.HEAD);

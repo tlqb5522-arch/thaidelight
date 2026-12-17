@@ -1,7 +1,6 @@
 package net.firemuffin303.thaidelight.client;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -11,7 +10,6 @@ import net.firemuffin303.thaidelight.common.block.cauldron.FermentedFishCauldron
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
 import net.firemuffin303.thaidelight.common.registry.ModEntityTypes;
 import net.firemuffin303.thaidelight.common.registry.ModMenuType;
-import net.firemuffin303.thaidelight.network.ModLevelEventPacket;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -58,7 +56,6 @@ public class ThaiDelightClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         MenuScreens.register(ModMenuType.MORTAR, MortarScreen::new);
-        ClientPlayNetworking.registerGlobalReceiver(ModLevelEventPacket.TYPE, (payload, context) -> payload.receive(context.player().level()));
 
         BlockColorRegistry.register(List.of(FOLIAGE), ModBlocks.DURIAN_LEAVES.get(), ModBlocks.MANGO_LEAVES.get());
         BlockColorRegistry.register(List.of(FERMENTED_FISH_WATER), ModBlocks.FERMENTED_FISH_CAULDRON.get());

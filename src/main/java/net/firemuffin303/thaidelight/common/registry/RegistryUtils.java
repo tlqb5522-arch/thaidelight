@@ -12,7 +12,6 @@ public class RegistryUtils {
 
     public static void itemsGenerator(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output){
         output.accept(ModItems.MORTAR.get());
-        output.accept(ModItems.SACK.get());
 
         output.accept(ModItems.LIME_CRATE.get());
         output.accept(ModItems.PEPPER_CRATE.get());

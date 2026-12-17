@@ -1,8 +1,6 @@
 package net.firemuffin303.thaidelight;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.firemuffin303.thaidelight.network.ModLevelEventPacket;
 import net.firemuffin303.thaidelight.util.api.DirectionalBonemeal;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -60,7 +58,6 @@ public class ThaiDelight implements ModInitializer {
     @Override
     public void onInitialize() {
         ModSoundEvents.init();
-        ModCriteriaTriggers.init();
         ModBlockStateProviderTypes.init();
         ModFeatures.init();
         ModTreeDecoratorTypes.init();
@@ -70,13 +67,11 @@ public class ThaiDelight implements ModInitializer {
         ModBlocks.init();
         ModEntityTypes.init();
         ModItems.init();
-        ModBlockEntityTypes.init();
         ModRecipes.init();
 
         ModCauldronInteraction.init();
         ModDispenserBehavior.init();
         ModAttachments.init();
-        PayloadTypeRegistry.clientboundPlay().register(ModLevelEventPacket.TYPE, ModLevelEventPacket.STREAM_CODEC);
 
         registerItemComponents();
         registerStrippable();

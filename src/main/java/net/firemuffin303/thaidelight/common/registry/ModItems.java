@@ -34,7 +34,6 @@ public class ModItems {
 
 
     public static final RegistryHolder<Item> MORTAR = register("mortar",() -> new BlockItem(ModBlocks.MORTAR.get(), itemProps().useBlockDescriptionPrefix()));
-    public static final RegistryHolder<Item> SACK = register("sack",() -> new SackItem(itemProps().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)));
 
     //Blocks
     public static final RegistryHolder<Item> LIME_CRATE = register("lime_crate",() -> new BlockItem(ModBlocks.LIME_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
