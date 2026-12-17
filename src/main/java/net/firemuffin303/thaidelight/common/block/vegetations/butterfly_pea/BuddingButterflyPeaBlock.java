@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.butterfly_pea;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.firemuffin303.thaidelight.common.block.vegetations.butterfly_pea.ButterflyPeaVineBlock;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -58,12 +59,12 @@ public class BuddingButterflyPeaBlock extends BuddingBushBlock implements Boneme
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource bonemealSource) {
         return true;
     }
 
@@ -72,7 +73,7 @@ public class BuddingButterflyPeaBlock extends BuddingBushBlock implements Boneme
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource bonemealSource) {
         int maxAge = getMaxAge();
         int ageGrowth = Math.min(getAge(state) + getBonemealAgeIncrease(level), 4);
         if (ageGrowth <= maxAge) {

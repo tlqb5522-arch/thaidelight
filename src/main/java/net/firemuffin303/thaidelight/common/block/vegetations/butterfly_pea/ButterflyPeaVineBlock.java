@@ -1,5 +1,8 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.butterfly_pea;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.LevelReader;
 import net.firemuffin303.thaidelight.util.api.CommonEvents;
@@ -84,7 +87,7 @@ public class ButterflyPeaVineBlock extends CropBlock {
         LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceLocation);
         LootParams params = new LootParams.Builder(serverLevel)
                 .withParameter(LootContextParams.BLOCK_STATE,blockState)
-                .withParameter(LootContextParams.ORIGIN,blockPos.getCenter())
+                .withParameter(LootContextParams.ORIGIN,Vec3.atCenterOf(blockPos))
                 .withParameter(LootContextParams.TOOL,itemStack)
                 .create(LootContextParamSets.BLOCK);
 
@@ -169,7 +172,7 @@ public class ButterflyPeaVineBlock extends CropBlock {
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource bonemealSource) {
         int newAge = this.getAge(state) + this.getBonemealAgeIncrease(level);
         int maxAge = this.getMaxAge();
         if (newAge > maxAge) {
@@ -198,7 +201,7 @@ public class ButterflyPeaVineBlock extends CropBlock {
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack stack) {
+    public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack stack) {
         boolean isRopelogged = state.getValue(ROPELOGGED);
         super.playerDestroy(level, player, pos, state, blockEntity, stack);
 

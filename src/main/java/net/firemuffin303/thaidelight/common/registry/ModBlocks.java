@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.registry;
 
+import net.minecraft.world.entity.EntityTypes;
 import net.firemuffin303.thaidelight.ThaiDelight;
 import net.firemuffin303.thaidelight.common.block.cauldron.CoconutCauldron;
 import net.firemuffin303.thaidelight.common.block.cauldron.CoconutMilkCauldron;
@@ -81,25 +82,25 @@ public class ModBlocks {
 
     //# Crops
     //## Lime
-    public static final RegistryHolder<Block> LIME_PLANT = register("lime_plant",() -> new LimePlantBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().noCollision().sound(SoundType.AZALEA_LEAVES).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    public static final RegistryHolder<Block> LIME_PLANT = register("lime_plant",() -> new LimePlantBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().noCollision().sound(SoundType.AZALEA_LEAVES).ignitedByLava().pushReaction(PushReaction.POPPED)));
 
     public static final RegistryHolder<Block> LIME_SAPLING = register("lime_sapling",() -> new LimeSaplingBlock(copy(OAK_SAPLING)));
     public static final RegistryHolder<Block> POTTED_LIME_SAPLING = register("potted_lime_sapling",() ->  flowerPot(ModBlocks.LIME_SAPLING.get()));
-    public static final RegistryHolder<Block> LIME_BLOCK = register("lime_block",() -> new LimeBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final RegistryHolder<Block> LIME_BLOCK = register("lime_block",() -> new LimeBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
 
     public static final RegistryHolder<Block> PEPPER_CROP = register("pepper_crop",() -> new PepperCropBlock(copy(Blocks.POTATOES)));
     public static final RegistryHolder<Block> BUDDING_PEPPER_CROP = register("budding_pepper_crop",createBuddingPepperBlock(() -> copy(POTATOES)));
 
     //Durian
-    public static final RegistryHolder<Block> DURIAN_SAPLING = register("durian_sapling",() ->  new SaplingBlock(ModFeatures.DURIAN, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryHolder<Block> DURIAN_SAPLING = register("durian_sapling",() ->  new SaplingBlock(ModFeatures.DURIAN, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> POTTED_DURIAN_SAPLING = register("potted_durian_sapling",() -> flowerPot(DURIAN_SAPLING.get()));
-    public static final RegistryHolder<Block> DURIAN_FLOWER = register("durian_flower",() -> new DurianFlowerBlock(blockProps().mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.SPORE_BLOSSOM).pushReaction(PushReaction.DESTROY).randomTicks()));
+    public static final RegistryHolder<Block> DURIAN_FLOWER = register("durian_flower",() -> new DurianFlowerBlock(blockProps().mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.SPORE_BLOSSOM).pushReaction(PushReaction.POPPED).randomTicks()));
 
-    public static final RegistryHolder<Block> HANGING_DURIAN = register("hanging_durian",() -> new HangingDurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY).randomTicks()));
+    public static final RegistryHolder<Block> HANGING_DURIAN = register("hanging_durian",() -> new HangingDurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED).randomTicks()));
 
     public static final RegistryHolder<Block> SMALL_DURIAN_BLOCK = register("small_durian",() -> new SmallDurianBlock(
-            blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY)));
-    public static final RegistryHolder<Block> DURIAN_BLOCK = register("durian",() -> new DurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
+            blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> DURIAN_BLOCK = register("durian",() -> new DurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> DURIAN_LEAVES = register("durian_leaves",() -> new DurianLeaveBlock(copy(Blocks.OAK_LEAVES)));
 
     //Durian Woodset
@@ -128,7 +129,7 @@ public class ModBlocks {
             .strength(3.0f)
             .noOcclusion()
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     ));
     public static final RegistryHolder<Block> DURIAN_TRAPDOOR = register("durian_trapdoor",() -> new TrapDoorBlock(
             ModBlockSetTypes.DURIAN_BLOCK_SET,
@@ -150,7 +151,7 @@ public class ModBlocks {
                     .noCollision()
                     .strength(0.5f)
                     .ignitedByLava()
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
     ));
 
     public static final RegistryHolder<Block> DURIAN_BUTTON = register("durian_button",() -> woodenButton(ModBlockSetTypes.DURIAN_BLOCK_SET));
@@ -195,9 +196,9 @@ public class ModBlocks {
 
 
     //----------------------Coconut
-    public static final RegistryHolder<Block> COCONUT = register("coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY)));
-    public static final RegistryHolder<Block> STRIPPED_COCONUT = register("stripped_coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_BROWN).strength(1.0f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY)));
-    public static final RegistryHolder<Block> COCONUT_SAPLING_CROP = register("coconut_sapling_crop",() ->new CoconutSaplingCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryHolder<Block> COCONUT = register("coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> STRIPPED_COCONUT = register("stripped_coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_BROWN).strength(1.0f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> COCONUT_SAPLING_CROP = register("coconut_sapling_crop",() ->new CoconutSaplingCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> COCONUT_SAPLING = register("coconut_sapling",() ->new CoconutSaplingBlock(copy(OAK_SAPLING)){
         @Override
         public boolean mayPlaceOn(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
@@ -212,9 +213,9 @@ public class ModBlocks {
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
-            .isViewBlocking((b,a,c) -> false)
+            .isViewBlocking((b,a,c,d) -> false)
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
             .isRedstoneConductor((b,a,c) -> false)));
     public static final RegistryHolder<Block> COCONUT_LEAF_END = register("coconut_leaf_end",() ->new CoconutLeafEndBlock(dropLike(ModBlocks.COCONUT_LEAF)
             .mapColor(MapColor.PLANT)
@@ -223,9 +224,9 @@ public class ModBlocks {
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
-            .isViewBlocking((b,a,c) -> false)
+            .isViewBlocking((b,a,c,d) -> false)
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
             .isRedstoneConductor((b,a,c) -> false)));
     public static final RegistryHolder<Block> BUDDING_COCONUT_LEAF = register("budding_coconut_leaf",() ->new BuddingCoconutLeafBlock(blockProps()
             .mapColor(MapColor.PLANT)
@@ -234,9 +235,9 @@ public class ModBlocks {
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
-            .isViewBlocking((b,a,c) -> false)
+            .isViewBlocking((b,a,c,d) -> false)
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
             .isRedstoneConductor((b,a,c) -> false)
             .randomTicks()));
 
@@ -270,7 +271,7 @@ public class ModBlocks {
             .strength(3.0f)
             .noOcclusion()
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     ));
     public static final RegistryHolder<Block> COCONUT_TRAPDOOR = register("coconut_trapdoor",() ->new TrapDoorBlock(
             ModBlockSetTypes.COCONUT_BLOCK_SET,
@@ -291,7 +292,7 @@ public class ModBlocks {
                     .noCollision()
                     .strength(0.5f)
                     .ignitedByLava()
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
     ));
     public static final RegistryHolder<Block> COCONUT_BUTTON = register("coconut_button",() ->woodenButton(ModBlockSetTypes.COCONUT_BLOCK_SET));
     public static final RegistryHolder<Block> COCONUT_SIGN = register("coconut_sign", () -> new StandingSignBlock(ModBlockSetTypes.COCONUT_WOOD_TYPE, blockProps()
@@ -326,19 +327,19 @@ public class ModBlocks {
                     .sound(SoundType.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> COCONUT_CABINET = registerCabinet("coconut_cabinet");
-    public static final RegistryHolder<Block> COCONUT_LEAF_CARPET = register("coconut_leaf_carpet",() ->new CarpetBlock(blockProps().mapColor(MapColor.COLOR_GREEN).strength(0.1f).sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryHolder<Block> COCONUT_LEAF_CARPET = register("coconut_leaf_carpet",() ->new CarpetBlock(blockProps().mapColor(MapColor.COLOR_GREEN).strength(0.1f).sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.POPPED)));
 
     //----------------- Mango -----------
     public static final RegistryHolder<Block> MANGO_SAPLING = register("mango_sapling",() ->new SaplingBlock(ModFeatures.MANGO,copy(OAK_SAPLING)));
     public static final RegistryHolder<Block> POTTED_MANGO_SAPLING = register("potted_mango_sapling",() ->flowerPot(ModBlocks.MANGO_SAPLING.get()));
     public static final RegistryHolder<Block> MANGO_LEAVES = register("mango_leaves",() ->new MangoLeavesBlock(copy(Blocks.OAK_LEAVES)));
-    public static final RegistryHolder<Block> STACKABLE_MANGO_BLOCK = register("stackable_mango_block",() -> new StackableMangoBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final RegistryHolder<Block> STACKABLE_MANGO_BLOCK = register("stackable_mango_block",() -> new StackableMangoBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> HANGING_MANGO_BLOCK = register("mango_block",() ->new HangingMangoBlock(
             blockProps()
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
                     .strength(1.0F)
                     .sound(SoundType.WOOD)
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
                     .noOcclusion()
                     .instabreak()
                     .randomTicks()));
@@ -369,7 +370,7 @@ public class ModBlocks {
             .strength(3.0f)
             .noOcclusion()
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     ));
     public static final RegistryHolder<Block> MANGO_TRAPDOOR = register("mango_trapdoor",() ->new TrapDoorBlock(
             ModBlockSetTypes.MANGO_BLOCK_SET,
@@ -390,7 +391,7 @@ public class ModBlocks {
                     .noCollision()
                     .strength(0.5f)
                     .ignitedByLava()
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
     ));
     public static final RegistryHolder<Block> MANGO_BUTTON = register("mango_button",() ->woodenButton(ModBlockSetTypes.MANGO_BLOCK_SET));
     public static final RegistryHolder<Block> MANGO_SIGN = register("mango_sign",() -> new StandingSignBlock(ModBlockSetTypes.MANGO_WOOD_TYPE, blockProps()
@@ -441,9 +442,9 @@ public class ModBlocks {
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
-            .isViewBlocking((b,a,c) -> false)
+            .isViewBlocking((b,a,c,d) -> false)
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
             .isRedstoneConductor((b,a,c) -> false)));
 
     public static final RegistryHolder<Block> PAPAYA_LEAVES_STEM = register("papaya_leaves_stem",() -> new PapayaLeavesStemBlock(copy(PAPAYA_LEAVES.get())));
@@ -455,9 +456,9 @@ public class ModBlocks {
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
-            .isViewBlocking((b,a,c) -> false)
+            .isViewBlocking((b,a,c,d) -> false)
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
             .isRedstoneConductor((b,a,c) -> false)));
 
     public static final RegistryHolder<Block> BUDDING_PAPAYA_FLOWER = register("budding_papaya_flower",() ->new BuddingPapayaFlowerBlock(blockProps()
@@ -466,27 +467,27 @@ public class ModBlocks {
             .instabreak()
             .noCollision()
             .randomTicks()
-            .pushReaction(PushReaction.DESTROY)));
-    public static final RegistryHolder<Block> PAPAYA = register("papaya",() ->new PapayaBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().strength(0.2F, 3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY)));
+            .pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> PAPAYA = register("papaya",() ->new PapayaBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().strength(0.2F, 3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> PAPAYA_FLOWER = register("papaya_flower",() ->new PapayaFlowerBlock(blockProps()
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
             .sound(SoundType.SPORE_BLOSSOM)
-            .pushReaction(PushReaction.DESTROY)
-            .emissiveRendering((blockState, blockGetter, blockPos) -> blockState.getValue(PapayaFlowerBlock.LIT))
+            .pushReaction(PushReaction.POPPED)
+            .emissiveRendering(blockState -> blockState.getValue(PapayaFlowerBlock.LIT))
             .lightLevel(blockstate -> blockstate.getValue(PapayaFlowerBlock.LIT) ? 1 : 0)
     ));
     public static final RegistryHolder<Block> WALL_PAPAYA_FLOWER = register("wall_papaya_flower",() -> new WallPapayaFlowerBlock(copy(PAPAYA_FLOWER.get())));
 
-    public static final RegistryHolder<Block> PAPAYA_SAPLING = register("papaya_sapling",() ->new SaplingBlock(ModFeatures.PAPAYA, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
-    public static final RegistryHolder<Block> PAPAYA_CROP = register("papaya_crop",() ->new PapayaCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryHolder<Block> PAPAYA_SAPLING = register("papaya_sapling",() ->new SaplingBlock(ModFeatures.PAPAYA, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> PAPAYA_CROP = register("papaya_crop",() ->new PapayaCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED)));
 
     public static final RegistryHolder<Block> STACKABLE_PAPAYA = register("stackable_papaya",() -> new StackablePapayaBlock(copy(ModBlocks.LIME_BLOCK.get()), () -> ModItems.PAPAYA.get()));
     public static final RegistryHolder<Block> STACKABLE_RAW_PAPAYA = register("stackable_raw_papaya",() -> new StackablePapayaBlock(copy(ModBlocks.LIME_BLOCK.get()),() -> ModItems.RAW_PAPAYA.get()));
 
     //Cauldron
-    public static final RegistryHolder<Block> FERMENTED_FISH_CAULDRON = register("fermented_fish_cauldron",() ->new FermentedFishCauldronBlock(copy(CAULDRON),ModCauldronInteraction.FERMENTED_FISH));
+    public static final RegistryHolder<Block> FERMENTED_FISH_CAULDRON = register("fermented_fish_cauldron",() ->new FermentedFishCauldronBlock(copy(CAULDRON)));
     public static final RegistryHolder<Block> COCONUT_CAULDRON = register("coconut_cauldron",() ->new CoconutCauldron(copy(CAULDRON)));
     public static final RegistryHolder<Block> COCONUT_MILK_CAULDRON = register("coconut_milk_cauldron",() ->new CoconutMilkCauldron(copy(CAULDRON)));
 
@@ -505,22 +506,22 @@ public class ModBlocks {
 
     public static final RegistryHolder<Block> DURIAN_CAKE = register("durian_cake",() -> new DurianCakeBlock(copy(CAKE)));
     public static final RegistryHolder<Block> CANDLE_DURIAN_CAKE = register("candle_durian_cake",() ->new CandleDurianCakeBlock(CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> WHITE_CANDLE_DURIAN_CAKE = register("white_candle_durian_cake",() ->new CandleDurianCakeBlock(WHITE_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> ORANGE_CANDLE_DURIAN_CAKE = register("orange_candle_durian_cake",() ->new CandleDurianCakeBlock(ORANGE_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> MAGENTA_CANDLE_DURIAN_CAKE = register("magenta_candle_durian_cake",() ->new CandleDurianCakeBlock(MAGENTA_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> LIGHT_BLUE_CANDLE_DURIAN_CAKE = register("light_blue_candle_durian_cake",() ->new CandleDurianCakeBlock(LIGHT_BLUE_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> YELLOW_CANDLE_DURIAN_CAKE = register("yellow_candle_durian_cake",() ->new CandleDurianCakeBlock(YELLOW_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> LIME_CANDLE_DURIAN_CAKE = register("lime_candle_durian_cake",() ->new CandleDurianCakeBlock(LIME_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> PINK_CANDLE_DURIAN_CAKE = register("pink_candle_durian_cake",() ->new CandleDurianCakeBlock(PINK_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> GRAY_CANDLE_DURIAN_CAKE = register("gray_candle_durian_cake",() ->new CandleDurianCakeBlock(GRAY_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> LIGHT_GRAY_CANDLE_DURIAN_CAKE = register("light_gray_candle_durian_cake",() ->new CandleDurianCakeBlock(LIGHT_GRAY_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> CYAN_CANDLE_DURIAN_CAKE = register("cyan_candle_durian_cake",() ->new CandleDurianCakeBlock(CYAN_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> PURPLE_CANDLE_DURIAN_CAKE = register("purple_candle_durian_cake",() ->new CandleDurianCakeBlock(PURPLE_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> BLUE_CANDLE_DURIAN_CAKE = register("blue_candle_durian_cake",() ->new CandleDurianCakeBlock(BLUE_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> BROWN_CANDLE_DURIAN_CAKE = register("brown_candle_durian_cake",() ->new CandleDurianCakeBlock(BROWN_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> GREEN_CANDLE_DURIAN_CAKE = register("green_candle_durian_cake",() ->new CandleDurianCakeBlock(GREEN_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> RED_CANDLE_DURIAN_CAKE = register("red_candle_durian_cake",() ->new CandleDurianCakeBlock(RED_CANDLE,copy(CANDLE_CAKE)));
-    public static final RegistryHolder<Block> BLACK_CANDLE_DURIAN_CAKE = register("black_candle_durian_cake",() ->new CandleDurianCakeBlock(BLACK_CANDLE,copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> WHITE_CANDLE_DURIAN_CAKE = register("white_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.WHITE),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> ORANGE_CANDLE_DURIAN_CAKE = register("orange_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.ORANGE),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> MAGENTA_CANDLE_DURIAN_CAKE = register("magenta_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.MAGENTA),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> LIGHT_BLUE_CANDLE_DURIAN_CAKE = register("light_blue_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.LIGHT_BLUE),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> YELLOW_CANDLE_DURIAN_CAKE = register("yellow_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.YELLOW),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> LIME_CANDLE_DURIAN_CAKE = register("lime_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.LIME),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> PINK_CANDLE_DURIAN_CAKE = register("pink_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.PINK),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> GRAY_CANDLE_DURIAN_CAKE = register("gray_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.GRAY),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> LIGHT_GRAY_CANDLE_DURIAN_CAKE = register("light_gray_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.LIGHT_GRAY),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> CYAN_CANDLE_DURIAN_CAKE = register("cyan_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.CYAN),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> PURPLE_CANDLE_DURIAN_CAKE = register("purple_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.PURPLE),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> BLUE_CANDLE_DURIAN_CAKE = register("blue_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.BLUE),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> BROWN_CANDLE_DURIAN_CAKE = register("brown_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.BROWN),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> GREEN_CANDLE_DURIAN_CAKE = register("green_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.GREEN),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> RED_CANDLE_DURIAN_CAKE = register("red_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.RED),copy(CANDLE_CAKE)));
+    public static final RegistryHolder<Block> BLACK_CANDLE_DURIAN_CAKE = register("black_candle_durian_cake",() ->new CandleDurianCakeBlock(DYED_CANDLE.pick(net.minecraft.world.item.DyeColor.BLACK),copy(CANDLE_CAKE)));
 
 
     //Feast
@@ -567,15 +568,15 @@ public class ModBlocks {
     }
 
     private static Block flowerPot(Block plant) {
-        return new FlowerPotBlock(plant, blockProps().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY));
+        return new FlowerPotBlock(plant, blockProps().instabreak().noOcclusion().pushReaction(PushReaction.POPPED));
     }
 
     private static Block woodenButton(BlockSetType type) {
-        return new ButtonBlock(type, 30, blockProps().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+        return new ButtonBlock(type, 30, blockProps().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
     }
 
     private static Boolean ocelotOrParrot(BlockState state, BlockGetter level, BlockPos pos, EntityType<?> type) {
-        return type == EntityType.OCELOT || type == EntityType.PARROT;
+        return type == EntityTypes.OCELOT || type == EntityTypes.PARROT;
     }
 
     private static Boolean never(BlockState state, BlockGetter level, BlockPos pos, EntityType<?> type) {

@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.coconut;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.firemuffin303.thaidelight.util.api.CommonEvents;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
@@ -58,17 +59,17 @@ public class CoconutSaplingCropBlock extends Block implements BonemealableBlock 
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         serverLevel.setBlock(blockPos, ModBlocks.COCONUT_SAPLING.get().defaultBlockState(),2);
     }
 }

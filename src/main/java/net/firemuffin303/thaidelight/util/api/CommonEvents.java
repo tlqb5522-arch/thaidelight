@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class CommonEvents {
@@ -25,7 +25,7 @@ public class CommonEvents {
                 BlockState blockState = blockGetter.getBlockState(blockPos2.offset(i, 0, j));
                 if (blockState.is(Blocks.FARMLAND)) {
                     g = 1.0F;
-                    if ((Integer)blockState.getValue(FarmBlock.MOISTURE) > 0) {
+                    if ((Integer)blockState.getValue(FarmlandBlock.MOISTURE) > 0) {
                         g = 3.0F;
                     }
                 }

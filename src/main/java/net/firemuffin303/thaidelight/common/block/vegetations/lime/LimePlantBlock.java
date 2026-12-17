@@ -1,5 +1,7 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.lime;
 
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import com.mojang.logging.LogUtils;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
@@ -106,7 +108,7 @@ public class LimePlantBlock extends DoublePlantBlock implements BonemealableBloc
         LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceLocation);
         LootParams params = new LootParams.Builder(serverLevel)
                 .withParameter(LootContextParams.BLOCK_STATE,blockState)
-                .withParameter(LootContextParams.ORIGIN,blockPos.getCenter())
+                .withParameter(LootContextParams.ORIGIN,Vec3.atCenterOf(blockPos))
                 .withParameter(LootContextParams.TOOL,itemStack)
                 .create(LootContextParamSets.BLOCK);
 
@@ -162,7 +164,7 @@ public class LimePlantBlock extends DoublePlantBlock implements BonemealableBloc
 
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier effectApplier, boolean intersects) {
-        if (entity instanceof LivingEntity livingEntity && entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
+        if (entity instanceof LivingEntity livingEntity && entity.getType() != EntityTypes.FOX && entity.getType() != EntityTypes.BEE) {
             entity.makeStuckInBlock(blockState, new Vec3(0.800000011920929, 0.75, 0.800000011920929));
 
             if (!level.isClientSide() && livingEntity.getItemBySlot(EquipmentSlot.CHEST).isEmpty() && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
@@ -199,17 +201,17 @@ public class LimePlantBlock extends DoublePlantBlock implements BonemealableBloc
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return blockState.getValue(AGE) < MAX_AGE;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         if(isLower(blockState)){
             this.grow(serverLevel,blockState,blockPos);
         }else{

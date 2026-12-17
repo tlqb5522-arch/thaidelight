@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.util.api;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -19,15 +20,15 @@ public interface DirectionalBonemeal extends BonemealableBlock {
     void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, Direction direction);
 
     @Override
-    default boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState){
+    default boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource){
         return false;
     }
 
     @Override
-    default boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState){
+    default boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource){
         return false;
     }
 
     @Override
-    default void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState){}
+    default void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource){}
 }

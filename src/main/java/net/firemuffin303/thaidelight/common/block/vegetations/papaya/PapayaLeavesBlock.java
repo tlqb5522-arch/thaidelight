@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.papaya;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.block.ModBlockStateProperties;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -27,9 +28,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class PapayaLeavesBlock extends VegetationBlock implements SimpleWaterloggedBlock, BonemealableBlock {
     private static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    public static final DirectionProperty PAPAYA_LEAVES_FACING = ModBlockStateProperties.PAPAYA_LEAVES_FACING;
+    public static final EnumProperty<Direction> PAPAYA_LEAVES_FACING = ModBlockStateProperties.PAPAYA_LEAVES_FACING;
 
-    public static final MapCodec<PapayaLeavesBlock> CODEC = simpleCodec(PapayaLeavesBlock::new);
 
     public PapayaLeavesBlock(Properties properties) {
         super(properties);
@@ -39,10 +39,6 @@ public class PapayaLeavesBlock extends VegetationBlock implements SimpleWaterlog
         );
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -113,18 +109,18 @@ public class PapayaLeavesBlock extends VegetationBlock implements SimpleWaterlog
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         Direction direction = blockState.getValue(PapayaLeavesBlock.PAPAYA_LEAVES_FACING);
         return levelReader.getBlockState(blockPos.relative(direction)).is(Blocks.AIR);
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         Direction direction = blockState.getValue(PAPAYA_LEAVES_FACING);
 
         serverLevel.setBlock(blockPos,ModBlocks.PAPAYA_LEAVES_STEM.get().defaultBlockState()

@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.papaya;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.util.api.CommonEvents;
@@ -43,17 +44,12 @@ public class PapayaBlock extends HorizontalDirectionalBlock implements Bonemeala
     protected static final VoxelShape[] NORTH_AABB;
     protected static final VoxelShape[] SOUTH_AABB;
 
-    public static final MapCodec<PapayaBlock> CODEC = simpleCodec(PapayaBlock::new);
 
     public PapayaBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(AGE, 1));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     public boolean isRandomlyTicking(BlockState blockState) {
         return (Integer)blockState.getValue(AGE) < 2;
@@ -137,15 +133,15 @@ public class PapayaBlock extends HorizontalDirectionalBlock implements Bonemeala
         return direction == blockState.getValue(FACING) && !blockState.canSurvive(levelAccessor, blockPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(blockState, levelAccessor, scheduledTickAccess, blockPos, direction, blockPos2, blockState2, updateShapeRandom);
     }
 
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return (Integer)blockState.getValue(AGE) < 2;
     }
 
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         serverLevel.setBlock(blockPos, (BlockState)blockState.setValue(AGE, (Integer)blockState.getValue(AGE) + 1), 2);
     }
 

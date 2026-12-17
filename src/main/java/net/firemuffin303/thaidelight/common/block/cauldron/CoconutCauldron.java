@@ -1,11 +1,11 @@
 package net.firemuffin303.thaidelight.common.block.cauldron;
 
+import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
 import net.firemuffin303.thaidelight.common.registry.ModCauldronInteraction;
 import net.firemuffin303.thaidelight.common.registry.ModItems;
 import net.firemuffin303.thaidelight.common.registry.ModTags;
-import net.firemuffin303.thaidelight.mixin.cauldron.LayeredCauldronAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -26,16 +26,17 @@ import net.minecraft.world.phys.BlockHitResult;
 public class CoconutCauldron extends LayeredCauldronBlock {
 
     public CoconutCauldron(Properties properties) {
-        super(Biome.Precipitation.RAIN,ModCauldronInteraction.COCONUT,properties);
+        super(Biome.Precipitation.RAIN,CauldronInteractions.EMPTY,properties);
     }
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        if(itemStack.is(ModTags.COCONUT) && !ModCauldronInteraction.COCONUT.map().containsKey(itemStack.getItem()) && !isFull(blockState)){
+        if(itemStack.is(ModTags.COCONUT) && !ModCauldronInteraction.COCONUT.containsKey(itemStack.getItem()) && !isFull(blockState)){
             return ModCauldronInteraction.INSERT_COCONUT.interact(blockState, level, blockPos, player, interactionHand, itemStack);
         }
 
-        return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
+        InteractionResult result = ModCauldronInteraction.use(ModCauldronInteraction.COCONUT, blockState, level, blockPos, player, interactionHand, itemStack);
+        return result != null ? result : super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
     @Override
@@ -43,7 +44,7 @@ public class CoconutCauldron extends LayeredCauldronBlock {
 
     @Override
     public void handlePrecipitation(BlockState blockState, Level level, BlockPos blockPos, Biome.Precipitation precipitation) {
-        if(shouldHandlePrecipitation(level, precipitation) && isFull(blockState) && ((LayeredCauldronAccessor)this).getFillPredicate() == precipitation ){
+        if(shouldHandlePrecipitation(level, precipitation) && isFull(blockState) && precipitation == Biome.Precipitation.RAIN ){
             BlockState coconutMilkState = ModBlocks.COCONUT_MILK_CAULDRON.get().defaultBlockState().setValue(LEVEL,3);
             level.setBlockAndUpdate(blockPos,coconutMilkState);
             level.gameEvent(GameEvent.BLOCK_CHANGE,blockPos,GameEvent.Context.of(coconutMilkState));

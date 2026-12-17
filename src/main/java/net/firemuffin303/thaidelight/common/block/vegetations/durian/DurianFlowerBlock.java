@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.durian;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.block.vegetations.lime.LimeSaplingBlock;
@@ -43,7 +44,7 @@ public class DurianFlowerBlock extends Block implements SimpleWaterloggedBlock, 
                 .setValue(WATERLOGGED,false)
         );
 
-        this.suspiciousStewEffects = FlowerBlock.makeEffectList(ModMobEffects.STINKY,11);
+        this.suspiciousStewEffects = new net.minecraft.world.item.component.SuspiciousStewEffects(java.util.List.of(new net.minecraft.world.item.component.SuspiciousStewEffects.Entry(ModMobEffects.STINKY, (int) (11 * 20))));
     }
 
     @Override
@@ -113,17 +114,17 @@ public class DurianFlowerBlock extends Block implements SimpleWaterloggedBlock, 
 
     // ------------- Bone meal -----------
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return isHanging(blockState) && levelReader.getBlockState(blockPos.above()).is(ModBlocks.DURIAN_LEAVES.get());
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return isHanging(blockState) && level.getBlockState(blockPos.above()).is(ModBlocks.DURIAN_LEAVES.get());
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         grow(serverLevel,blockPos,blockState);
     }
 

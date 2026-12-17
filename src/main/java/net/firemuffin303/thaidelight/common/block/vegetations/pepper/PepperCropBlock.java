@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.pepper;
 
+import net.minecraft.world.phys.Vec3;
 import net.firemuffin303.thaidelight.common.registry.ModItems;
 import net.firemuffin303.thaidelight.common.registry.ModLootTables;
 import net.minecraft.core.BlockPos;
@@ -76,7 +77,7 @@ public class PepperCropBlock extends CropBlock {
         LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceLocation);
         LootParams params = new LootParams.Builder(serverLevel)
                 .withParameter(LootContextParams.BLOCK_STATE,blockState)
-                .withParameter(LootContextParams.ORIGIN,blockPos.getCenter())
+                .withParameter(LootContextParams.ORIGIN,Vec3.atCenterOf(blockPos))
                 .withParameter(LootContextParams.TOOL,itemStack)
                 .create(LootContextParamSets.BLOCK);
 

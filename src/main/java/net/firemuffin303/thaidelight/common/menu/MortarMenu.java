@@ -127,7 +127,7 @@ public class MortarMenu extends AbstractContainerMenu {
             itemStack = itemStack2.copy();
             if (i == 5) {
                 this.access.execute((arg3, arg4) -> {
-                    itemStack2.getItem().onCraftedBy(itemStack2, arg3, arg);
+                    itemStack2.getItem().onCraftedBy(itemStack2, arg);
                 });
                 if (!this.moveItemStackTo(itemStack2, 6, 42, true)) {
                     return ItemStack.EMPTY;
@@ -160,7 +160,7 @@ public class MortarMenu extends AbstractContainerMenu {
 
             slot.onTake(arg, itemStack2);
             if (i == 5) {
-                arg.drop(itemStack2, false);
+                arg.drop(itemStack2, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
         }
 
@@ -213,7 +213,7 @@ public class MortarMenu extends AbstractContainerMenu {
                         itemStack3.grow(itemStack2.getCount());
                         this.craftSlots.setItem(i, itemStack3);
                     } else if (!this.player.getInventory().add(itemStack3)) {
-                        this.player.drop(itemStack3, false);
+                        this.player.drop(itemStack3, false, net.minecraft.util.Prediction.SERVER_ONLY);
                     }
                 }
             }

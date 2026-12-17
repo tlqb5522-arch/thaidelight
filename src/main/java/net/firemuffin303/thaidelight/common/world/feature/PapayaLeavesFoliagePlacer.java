@@ -1,5 +1,7 @@
 package net.firemuffin303.thaidelight.common.world.feature;
 
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.WorldGenLevel;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,11 +11,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.material.Fluids;
 
 public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
     protected final int height;
-    protected final BlockStateProvider stemProvider;
+    protected final Holder<BlockStateProvider> stemProvider;
 
     public static final MapCodec<PapayaLeavesFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec(instance ->
             foliagePlacerParts(instance).and(
@@ -31,7 +31,7 @@ public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
                             ))
                     .apply(instance,PapayaLeavesFoliagePlacer::new));
 
-    public PapayaLeavesFoliagePlacer(IntProvider intProvider, IntProvider intProvider2,int height,BlockStateProvider stemProvider) {
+    public PapayaLeavesFoliagePlacer(IntProvider intProvider, IntProvider intProvider2,int height,Holder<BlockStateProvider> stemProvider) {
         super(intProvider, intProvider2);
         this.height = height;
         this.stemProvider = stemProvider;
@@ -43,16 +43,16 @@ public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader levelSimulatedReader,
+    protected void createFoliage(WorldGenLevel levelSimulatedReader,
                                  FoliageSetter foliageSetter,
                                  RandomSource randomSource,
-                                 TreeConfiguration treeConfiguration,
+                                 TreeFeature treeConfiguration,
                                  int maxFreeTreeHeight,
                                  FoliageAttachment foliageAttachment,
                                  int foliageHeight,
                                  int foliageRadius, int offset) {
         BlockPos blockPos = foliageAttachment.pos();
-        BlockState blockState = treeConfiguration.foliageProvider.getState(randomSource,blockPos);
+        BlockState blockState = treeConfiguration.foliageProvider().value().getState(levelSimulatedReader, randomSource,blockPos);
         if(blockState.hasProperty(ModBlockStateProperties.PAPAYA_LEAVES_FACING)){
             blockState.setValue(ModBlockStateProperties.PAPAYA_LEAVES_FACING,Direction.UP);
         }
@@ -75,10 +75,10 @@ public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
     }
 
     protected void placeLeaves(
-            LevelSimulatedReader levelSimulatedReader,
+            WorldGenLevel levelSimulatedReader,
             FoliageSetter foliageSetter,
             RandomSource randomSource,
-            TreeConfiguration treeConfiguration,
+            TreeFeature treeConfiguration,
             BlockPos centerPos,
             int radius,
             int yPos,
@@ -87,8 +87,8 @@ public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
         int k = bl ? 1 : 0;
         BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
 
-        BlockState leavesState = treeConfiguration.foliageProvider.getState(randomSource,mutableBlockPos);
-        BlockState stemState = this.stemProvider.getState(randomSource,mutableBlockPos);
+        BlockState leavesState = treeConfiguration.foliageProvider().value().getState(levelSimulatedReader, randomSource,mutableBlockPos);
+        BlockState stemState = this.stemProvider.value().getState(levelSimulatedReader, randomSource,mutableBlockPos);
 
         for(int i = 0; i < 2; i++){
             for(int l = -radius; l <= radius;l++){
@@ -113,12 +113,12 @@ public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
     }
 
     protected static boolean tryPlacePapayaLeavesHorizontal(
-            LevelSimulatedReader levelSimulatedReader,
+            WorldGenLevel levelSimulatedReader,
             FoliageSetter foliageSetter,
             BlockState leavesState,
             BlockState stemState,
             RandomSource randomSource,
-            TreeConfiguration treeConfiguration,
+            TreeFeature treeConfiguration,
             BlockPos foliagePos,
             BlockPos centerPos,
             boolean isEnd
@@ -142,13 +142,13 @@ public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
 
             if(blockState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)){
                 BlockPos blockPos = new BlockPos(centerPos.getX() - foliagePos.getX(),centerPos.getY() - foliagePos.getY(),centerPos.getZ() - foliagePos.getZ());
-                Direction direction = Direction.getNearest(blockPos.getX(),blockPos.getY(),blockPos.getZ());
+                Direction direction = Direction.getNearest(blockPos.getX(),blockPos.getY(),blockPos.getZ(), Direction.NORTH);
                 blockState = blockState.setValue(BlockStateProperties.HORIZONTAL_FACING,direction.getOpposite());
             }
 
             if(blockState.hasProperty(ModBlockStateProperties.PAPAYA_LEAVES_FACING)){
                 BlockPos blockPos = new BlockPos(centerPos.getX() - foliagePos.getX(),centerPos.getY() - foliagePos.getY(),centerPos.getZ() - foliagePos.getZ());
-                Direction direction = Direction.getNearest(blockPos.getX(),blockPos.getY(),blockPos.getZ());
+                Direction direction = Direction.getNearest(blockPos.getX(),blockPos.getY(),blockPos.getZ(), Direction.NORTH);
                 blockState = blockState.setValue(ModBlockStateProperties.PAPAYA_LEAVES_FACING,direction.getOpposite());
             }
 
@@ -159,7 +159,7 @@ public class PapayaLeavesFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    public int foliageHeight(RandomSource randomSource, int i, TreeConfiguration treeConfiguration) {
+    public int foliageHeight(RandomSource randomSource, int i, TreeFeature treeConfiguration) {
         return this.height;
     }
 

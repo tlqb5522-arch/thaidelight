@@ -43,12 +43,6 @@ public class CandleDurianCakeBlock extends AbstractCandleBlock {
     private static final Iterable<Vec3> PARTICLE_OFFSETS = ImmutableList.of(new Vec3(0.5, 1.0, 0.5));
     private final CandleBlock candleBlock;
 
-    public static final MapCodec<CandleDurianCakeBlock> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
-        return instance.group(BuiltInRegistries.BLOCK.byNameCodec().fieldOf("candle").forGetter((candleCakeBlock) -> {
-            return candleCakeBlock.candleBlock;
-        }), propertiesCodec()).apply(instance, CandleDurianCakeBlock::new);
-    });
-
     public CandleDurianCakeBlock(Block block,Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(LIT, false));
@@ -61,10 +55,6 @@ public class CandleDurianCakeBlock extends AbstractCandleBlock {
         }
     }
 
-    @Override
-    protected MapCodec<? extends AbstractCandleBlock> codec() {
-        return null;
-    }
 
     @Override
     protected Iterable<Vec3> getParticleOffsets(BlockState blockState) {
@@ -126,7 +116,7 @@ public class CandleDurianCakeBlock extends AbstractCandleBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos) {
+    protected int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos, Direction analogDirection) {
         return CakeBlock.FULL_CAKE_SIGNAL;
     }
 

@@ -27,7 +27,7 @@ public interface Stackable {
             int i = blockState.getValue(getStackProperty());
             ItemStack itemStack = new ItemStack(getPickUpItem());
             if (!player.getInventory().add(itemStack)) {
-                player.drop(itemStack, false);
+                player.drop(itemStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
 
             level.playSound(null,blockPos, SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.BLOCKS);

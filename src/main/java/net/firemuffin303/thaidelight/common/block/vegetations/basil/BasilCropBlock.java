@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.basil;
 
+import net.minecraft.world.phys.Vec3;
 import net.firemuffin303.thaidelight.util.PlatformUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -59,7 +60,7 @@ public class BasilCropBlock extends CropBlock {
         LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceLocation);
         LootParams params = new LootParams.Builder(serverLevel)
                 .withParameter(LootContextParams.BLOCK_STATE,blockState)
-                .withParameter(LootContextParams.ORIGIN,blockPos.getCenter())
+                .withParameter(LootContextParams.ORIGIN,Vec3.atCenterOf(blockPos))
                 .withParameter(LootContextParams.TOOL,itemStack)
                 .create(LootContextParamSets.BLOCK);
 

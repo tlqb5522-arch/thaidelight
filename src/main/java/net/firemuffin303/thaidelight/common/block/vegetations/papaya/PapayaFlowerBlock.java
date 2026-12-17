@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.papaya;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.registry.ModItems;
@@ -42,7 +43,6 @@ public class PapayaFlowerBlock extends HorizontalDirectionalBlock implements Sim
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public static final MapCodec<PapayaFlowerBlock> CODEC = simpleCodec(PapayaFlowerBlock::new);
     private final SuspiciousStewEffects suspeciousEffect;
 
     public PapayaFlowerBlock(Properties properties) {
@@ -54,13 +54,9 @@ public class PapayaFlowerBlock extends HorizontalDirectionalBlock implements Sim
                 .setValue(HANGING,false)
                 .setValue(LIT,false)
         );
-        this.suspeciousEffect = FlowerBlock.makeEffectList(MobEffects.REGENERATION,3);
+        this.suspeciousEffect = new net.minecraft.world.item.component.SuspiciousStewEffects(java.util.List.of(new net.minecraft.world.item.component.SuspiciousStewEffects.Entry(MobEffects.REGENERATION, (int) (3 * 20))));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
@@ -140,17 +136,17 @@ public class PapayaFlowerBlock extends HorizontalDirectionalBlock implements Sim
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         int flowers = blockState.getValue(FLOWERS);
         if(blockState.getValue(FLOWERS) < 3){
             serverLevel.setBlock(blockPos,blockState.setValue(FLOWERS,flowers+1),2);

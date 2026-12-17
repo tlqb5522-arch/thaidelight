@@ -1,13 +1,13 @@
 package net.firemuffin303.thaidelight.common.world.feature;
 
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
+import net.minecraft.world.level.WorldGenLevel;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.firemuffin303.thaidelight.common.registry.ModFeatures;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.LevelSimulatedReader;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 
@@ -38,9 +38,9 @@ public class HangingBlobFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader levelSimulatedReader, FoliageSetter foliageSetter, RandomSource randomSource, TreeConfiguration treeConfiguration, int i, FoliageAttachment foliageAttachment, int j, int k, int l) {
+    protected void createFoliage(WorldGenLevel levelSimulatedReader, FoliageSetter foliageSetter, RandomSource randomSource, TreeFeature treeConfiguration, int i, FoliageAttachment foliageAttachment, int j, int k, int l) {
         for (int m = l; m >= l - j; m--) {
-            int n = Math.max(k + foliageAttachment.radiusOffset() - 1 - m / 2, 0);
+            int n = Math.max(k + foliageAttachment.radiusOffsetXZ() - 1 - m / 2, 0);
             if(m == l-j){
                 this.placeLeavesRowWithHangingLeavesBelow(levelSimulatedReader,foliageSetter,randomSource,treeConfiguration,foliageAttachment.pos(),n,m,foliageAttachment.doubleTrunk(),this.hangingLeavesChance,this.hangingLeavesExtensionChance);
             }else{
@@ -50,7 +50,7 @@ public class HangingBlobFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    public int foliageHeight(RandomSource randomSource, int i, TreeConfiguration treeConfiguration) {
+    public int foliageHeight(RandomSource randomSource, int i, TreeFeature treeConfiguration) {
         return this.height;
     }
 

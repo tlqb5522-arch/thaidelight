@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.world.feature;
 
+import net.minecraft.world.level.WorldGenLevel;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -10,11 +11,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.material.Fluids;
@@ -47,10 +46,10 @@ public class CoconutLeavesFoliagePlacer extends FoliagePlacer {
 
     @Override
     protected void createFoliage(
-            LevelSimulatedReader levelSimulatedReader,
+            WorldGenLevel levelSimulatedReader,
             FoliageSetter foliageSetter,
             RandomSource randomSource,
-            TreeConfiguration treeConfiguration,
+            TreeFeature treeConfiguration,
             int maxFreeTreeHeight,
             FoliageAttachment foliageAttachment,
             int foliageHeight,
@@ -66,7 +65,7 @@ public class CoconutLeavesFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    public int foliageHeight(RandomSource randomSource, int i, TreeConfiguration treeConfiguration) {
+    public int foliageHeight(RandomSource randomSource, int i, TreeFeature treeConfiguration) {
         return this.height;
     }
 
@@ -76,10 +75,10 @@ public class CoconutLeavesFoliagePlacer extends FoliagePlacer {
     }
 
     protected void placeLeaves(
-            LevelSimulatedReader levelSimulatedReader,
+            WorldGenLevel levelSimulatedReader,
             FoliageSetter foliageSetter,
             RandomSource randomSource,
-            TreeConfiguration treeConfiguration,
+            TreeFeature treeConfiguration,
             BlockPos centerPos,
             int radius,
             int yPos,
@@ -110,10 +109,10 @@ public class CoconutLeavesFoliagePlacer extends FoliagePlacer {
     }
 
     protected static boolean tryPlaceCoconutLeaf(
-            LevelSimulatedReader levelSimulatedReader,
+            WorldGenLevel levelSimulatedReader,
             FoliageSetter foliageSetter,
             RandomSource randomSource,
-            TreeConfiguration treeConfiguration,
+            TreeFeature treeConfiguration,
             BlockPos foliagePos,
             BlockPos centerPos,
             LeafState leafState
@@ -141,7 +140,7 @@ public class CoconutLeavesFoliagePlacer extends FoliagePlacer {
 
             if(blockState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)){
                 BlockPos blockPos = new BlockPos(centerPos.getX() - foliagePos.getX(),0,centerPos.getZ() - foliagePos.getZ());
-                Direction direction = Direction.getNearest(blockPos.getX(),blockPos.getY(),blockPos.getZ());
+                Direction direction = Direction.getNearest(blockPos.getX(),blockPos.getY(),blockPos.getZ(), Direction.NORTH);
                 blockState = blockState.setValue(BlockStateProperties.HORIZONTAL_FACING,direction.getOpposite());
             }
 

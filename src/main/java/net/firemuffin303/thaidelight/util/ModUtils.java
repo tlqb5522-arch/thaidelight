@@ -33,7 +33,7 @@ import java.util.Optional;
 
 public class ModUtils {
     public static ItemStack getCraftRemainder(ItemStack itemStack){
-        return itemStack.getItem().hasCraftingRemainingItem() ? itemStack.getItem().getCraftingRemainingItem().getDefaultInstance() : ItemStack.EMPTY;
+        return itemStack.getCraftingRemainder() != null ? itemStack.getCraftingRemainder().create() : ItemStack.EMPTY;
     }
 
     public static boolean isAreaLoaded(ServerLevel serverLevel, BlockPos center, int range) {
@@ -125,7 +125,7 @@ public class ModUtils {
         DurianComponentSupplier durianComponentSupplier = PlatformUtil.getDurianHeatComponent(livingEntity);
         if(durianComponentSupplier.timer > 0){
             if(livingEntity instanceof Player player){
-                player.displayClientMessage(Component.translatable("muffins_thaidelight.consume.durian_fermented_drinks"),true);
+                player.sendOverlayMessage(Component.translatable("muffins_thaidelight.consume.durian_fermented_drinks"));
             }
             PlatformUtil.setDurianHeat(true,livingEntity);
         }

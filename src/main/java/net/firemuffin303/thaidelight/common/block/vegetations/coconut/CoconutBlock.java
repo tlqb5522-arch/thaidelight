@@ -5,7 +5,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.LevelReader;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
 import net.firemuffin303.thaidelight.util.PlatformUtil;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +16,7 @@ import net.minecraft.world.InteractionResult;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -46,9 +46,9 @@ public class CoconutBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        if(itemStack.getItem() instanceof AxeItem && blockState.is(ModBlocks.COCONUT)){
+        if(itemStack.is(ItemTags.AXES) && blockState.is(ModBlocks.COCONUT.get())){
             BlockState blockState1 = ModBlocks.STRIPPED_COCONUT.get().defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,blockState.getValue(BlockStateProperties.WATERLOGGED));
-            level.playSound(player, blockPos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(player, blockPos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             Block.popResource(level,blockPos,new ItemStack(PlatformUtil.getTreeBarkItem().get()));
             level.setBlock(blockPos,blockState1,11);
 
@@ -58,7 +58,7 @@ public class CoconutBlock extends Block implements SimpleWaterloggedBlock {
 
             level.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, blockState1));
             if (player != null) {
-                itemStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(interactionHand));
+                itemStack.hurtAndBreak(1, player, interactionHand.asEquipmentSlot());
             }
 
             return InteractionResult.SUCCESS;

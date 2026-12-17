@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.durian;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
@@ -43,7 +44,6 @@ import org.jetbrains.annotations.Nullable;
 public class HangingDurianBlock extends FallingBlock implements SimpleWaterloggedBlock, BonemealableBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_1;
-    public static final MapCodec<HangingDurianBlock> CODEC = simpleCodec(HangingDurianBlock::new);
 
     protected static final VoxelShape[] HANGING_SHAPES = {
             Block.box(4.0,8.0,4.0,12.0,16.0,12.0),
@@ -57,10 +57,6 @@ public class HangingDurianBlock extends FallingBlock implements SimpleWaterlogge
         );
     }
 
-    @Override
-    protected MapCodec<? extends FallingBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public boolean canSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos) {
@@ -108,7 +104,7 @@ public class HangingDurianBlock extends FallingBlock implements SimpleWaterlogge
     @Override
     public void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
         BlockPos blockPos = blockHitResult.getBlockPos();
-        if (!level.isClientSide() && projectile.mayInteract(level, blockPos) && projectile.getType().is(EntityTypeTags.IMPACT_PROJECTILES) && level.getBlockState(blockPos.below()).isAir() && blockState.getValue(AGE) == 1) {
+        if (level instanceof ServerLevel serverLevelHit && projectile.mayInteract(serverLevelHit, blockPos) && projectile.is(EntityTypeTags.IMPACT_PROJECTILES) && level.getBlockState(blockPos.below()).isAir() && blockState.getValue(AGE) == 1) {
             level.playSound(null,blockPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS);
             this.harvest((ServerLevel) level,blockPos,blockState,projectile.getOwner());
         }
@@ -130,7 +126,7 @@ public class HangingDurianBlock extends FallingBlock implements SimpleWaterlogge
     public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         if (
                 shouldFall(serverLevel.getBlockState(blockPos.above())) &&
-                blockPos.getY() >= serverLevel.getMinBuildHeight() &&
+                blockPos.getY() >= serverLevel.getMinY() &&
                         blockState.getValue(AGE) == 1
         ) {
             this.harvest(serverLevel,blockPos,blockState,null);
@@ -166,17 +162,17 @@ public class HangingDurianBlock extends FallingBlock implements SimpleWaterlogge
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return blockState.getValue(AGE) < 1;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return blockState.getValue(AGE) < 1;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         if( blockState.getValue(AGE) < 1){
             serverLevel.setBlock(blockPos,blockState.setValue(AGE, 1),2);
         }

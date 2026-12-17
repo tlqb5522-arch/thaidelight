@@ -18,15 +18,10 @@ import org.jetbrains.annotations.NotNull;
 
 public class DurianBlock extends FallingBlock {
     private static final VoxelShape BOX = Block.box(1.0,0.0,1.0,15.0,16.0,15.0);
-    public static final MapCodec<DurianBlock> CODEC = simpleCodec(DurianBlock::new);
     public DurianBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends FallingBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {

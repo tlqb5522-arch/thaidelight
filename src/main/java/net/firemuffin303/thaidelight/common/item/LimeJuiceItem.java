@@ -5,12 +5,12 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import vectorwing.farmersdelight.common.item.DrinkableItem;
+import vectorwing.farmersdelight.common.item.ConsumableItem;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
-public class LimeJuiceItem extends DrinkableItem {
+public class LimeJuiceItem extends ConsumableItem {
     public LimeJuiceItem() {
-        super(ModItems.drinkItem().food(ModFoods.LIME_JUICE),false,true);
+        super(net.firemuffin303.thaidelight.common.registry.ModItems.drink(ModFoods.LIME_JUICE), false, true);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.lime;
 
+import net.minecraft.world.level.block.BonemealSource;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -21,16 +22,11 @@ import static net.minecraft.world.level.block.DoublePlantBlock.copyWaterloggedFr
 
 public class LimeSaplingBlock extends VegetationBlock implements BonemealableBlock {
     private static final VoxelShape SAPLING_SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 8.0D, 13.0D);
-    public static final MapCodec<LimeSaplingBlock> CODEC = simpleCodec(LimeSaplingBlock::new);
 
     public LimeSaplingBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
@@ -62,17 +58,17 @@ public class LimeSaplingBlock extends VegetationBlock implements BonemealableBlo
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return this.canGrow(levelReader, blockPos);
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         this.grow(serverLevel, blockPos);
         //serverLevel.setBlock(blockPos, (BlockState) ModBlocks.LIME_BUSH.defaultBlockState().setValue(LimeCropBlock.AGE, 0), 3);
     }

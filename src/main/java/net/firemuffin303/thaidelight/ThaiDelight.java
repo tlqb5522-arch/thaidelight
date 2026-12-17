@@ -1,5 +1,7 @@
 package net.firemuffin303.thaidelight;
 
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.entity.EntityTypes;
 import net.fabricmc.api.ModInitializer;
 import net.firemuffin303.thaidelight.util.api.DirectionalBonemeal;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -76,28 +78,29 @@ public class ThaiDelight implements ModInitializer {
         registerItemComponents();
         registerStrippable();
         registerDirectionalBonemeal();
+        registerVanillaCauldronHooks();
         registerFlammable();
         registerBlockEntityBlocks();
         worldGeneration();
         modifyLootTables();
 
-        LandPathTypeRegistry.register(ModBlocks.LIME_PLANT.get(), PathType.DAMAGE_OTHER, PathType.DANGER_OTHER);
+        LandPathTypeRegistry.register(ModBlocks.LIME_PLANT.get(), PathType.DAMAGING, PathType.DAMAGING_IN_NEIGHBOR);
     }
 
     // Bảng gỗ, bảng treo và tủ dùng BlockEntityType vanilla/FD có sẵn
     private static void registerBlockEntityBlocks() {
-        BlockEntityType.SIGN.addValidBlock(ModBlocks.DURIAN_SIGN.get());
-        BlockEntityType.SIGN.addValidBlock(ModBlocks.DURIAN_WALL_SIGN.get());
-        BlockEntityType.SIGN.addValidBlock(ModBlocks.MANGO_SIGN.get());
-        BlockEntityType.SIGN.addValidBlock(ModBlocks.MANGO_WALL_SIGN.get());
-        BlockEntityType.SIGN.addValidBlock(ModBlocks.COCONUT_SIGN.get());
-        BlockEntityType.SIGN.addValidBlock(ModBlocks.COCONUT_WALL_SIGN.get());
-        BlockEntityType.HANGING_SIGN.addValidBlock(ModBlocks.DURIAN_HANGING_SIGN.get());
-        BlockEntityType.HANGING_SIGN.addValidBlock(ModBlocks.DURIAN_WALL_HANGING_SIGN.get());
-        BlockEntityType.HANGING_SIGN.addValidBlock(ModBlocks.MANGO_HANGING_SIGN.get());
-        BlockEntityType.HANGING_SIGN.addValidBlock(ModBlocks.MANGO_WALL_HANGING_SIGN.get());
-        BlockEntityType.HANGING_SIGN.addValidBlock(ModBlocks.COCONUT_HANGING_SIGN.get());
-        BlockEntityType.HANGING_SIGN.addValidBlock(ModBlocks.COCONUT_WALL_HANGING_SIGN.get());
+        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.DURIAN_SIGN.get());
+        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.DURIAN_WALL_SIGN.get());
+        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.MANGO_SIGN.get());
+        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.MANGO_WALL_SIGN.get());
+        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.COCONUT_SIGN.get());
+        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.COCONUT_WALL_SIGN.get());
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.DURIAN_HANGING_SIGN.get());
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.DURIAN_WALL_HANGING_SIGN.get());
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.MANGO_HANGING_SIGN.get());
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.MANGO_WALL_HANGING_SIGN.get());
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.COCONUT_HANGING_SIGN.get());
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.COCONUT_WALL_HANGING_SIGN.get());
         ModBlocks.CABINET.forEach(cabinet -> vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get().addValidBlock(cabinet.get()));
     }
 
@@ -193,6 +196,22 @@ public class ThaiDelight implements ModInitializer {
         });
     }
 
+    // Thay mixin AbstractCauldronBlock: dừa vào vạc trống thành vạc dừa, cá sống vào vạc nước thành vạc mắm cá
+    private static void registerVanillaCauldronHooks() {
+        UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            BlockPos pos = hit.getBlockPos();
+            BlockState state = level.getBlockState(pos);
+            if (state.is(Blocks.CAULDRON) && stack.is(ModTags.COCONUT)) {
+                return ModCauldronInteraction.SET_COCONUT_CAULDRON.interact(state, level, pos, player, hand, stack);
+            }
+            if (state.is(Blocks.WATER_CAULDRON) && stack.is(ModTags.COMMON_RAW_FISHES)) {
+                return ModCauldronInteraction.MAKE_FERMENTED_FISH.interact(state, level, pos, player, hand, stack);
+            }
+            return InteractionResult.PASS;
+        });
+    }
+
     private static void registerFlammable() {
         FlammableBlockRegistry fire = FlammableBlockRegistry.getDefaultInstance();
         for (String wood : new String[]{"durian", "mango", "coconut", "papaya"}) {
@@ -248,9 +267,9 @@ public class ThaiDelight implements ModInitializer {
                 BuiltInLootTables.VILLAGE_TAIGA_HOUSE, BuiltInLootTables.VILLAGE_DESERT_HOUSE,
                 BuiltInLootTables.ABANDONED_MINESHAFT, BuiltInLootTables.PILLAGER_OUTPOST);
         LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
-            if (chests.contains(key)) {
+            if (chests.contains(key) && source.isBuiltin()) {
                 Identifier inject = modid("inject/" + key.identifier().getPath());
-                builder.modifyPools(pool -> pool.add(NestedLootTable.lootTableReference(ResourceKey.create(Registries.LOOT_TABLE, inject))));
+                builder.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().add(NestedLootTable.lootTableReference(registries.getOrThrow(ResourceKey.create(Registries.LOOT_TABLE, inject)))));
             }
         });
     }

@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.butterfly_pea;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
@@ -43,7 +44,7 @@ public class WallFlowerBlock extends MultifaceBlock implements SimpleWaterlogged
     public WallFlowerBlock(Properties properties,Holder<MobEffect> mobEffect,int effectDuration) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));
-        this.suspiciousStewEffect = FlowerBlock.makeEffectList(mobEffect,effectDuration);
+        this.suspiciousStewEffect = new net.minecraft.world.item.component.SuspiciousStewEffects(java.util.List.of(new net.minecraft.world.item.component.SuspiciousStewEffects.Entry(mobEffect, (int) (effectDuration * 20))));
     }
 
     @Override
@@ -60,7 +61,6 @@ public class WallFlowerBlock extends MultifaceBlock implements SimpleWaterlogged
         return !blockPlaceContext.getItemInHand().is(ModItems.BUTTERFLY_PEA.get()) || super.canBeReplaced(blockState, blockPlaceContext);
     }
 
-    @Override
     public MultifaceSpreader getSpreader() {
         return this.spreader;
     }
@@ -70,10 +70,6 @@ public class WallFlowerBlock extends MultifaceBlock implements SimpleWaterlogged
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    @Override
-    protected MapCodec<? extends MultifaceBlock> codec() {
-        return null;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -81,19 +77,19 @@ public class WallFlowerBlock extends MultifaceBlock implements SimpleWaterlogged
         builder.add(WATERLOGGED);
     }
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return Direction.stream().anyMatch((direction) -> {
             return this.spreader.canSpreadInAnyDirection(blockState, levelReader, blockPos, direction.getOpposite());
         });
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         this.spreader.spreadFromRandomFaceTowardRandomDirection(blockState,serverLevel,blockPos,randomSource);
     }
 

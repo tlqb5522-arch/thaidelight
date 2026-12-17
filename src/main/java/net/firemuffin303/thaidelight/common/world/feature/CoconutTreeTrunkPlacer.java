@@ -1,5 +1,7 @@
 package net.firemuffin303.thaidelight.common.world.feature;
 
+import net.minecraft.util.valueproviders.IntProviders;
+import net.minecraft.world.level.WorldGenLevel;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -9,11 +11,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
@@ -25,7 +25,7 @@ public class CoconutTreeTrunkPlacer extends TrunkPlacer {
     public static final MapCodec<CoconutTreeTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec(instance ->{
         return trunkPlacerParts(instance)
                 .and(instance.group(
-                        IntProvider.codec(1,16).fieldOf("trunk_section_height").forGetter(getter -> getter.trunkSectionHeight),
+                        IntProviders.codec(1,16).fieldOf("trunk_section_height").forGetter(getter -> getter.trunkSectionHeight),
                         Codec.floatRange(0,1).fieldOf("trunk_bend_chance").forGetter(g -> g.trunkBendChance)))
                 .apply(instance,CoconutTreeTrunkPlacer::new);
     });
@@ -45,13 +45,13 @@ public class CoconutTreeTrunkPlacer extends TrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader levelSimulatedReader, BiConsumer<BlockPos, BlockState> biConsumer, RandomSource randomSource, int treeHeight, BlockPos lowestLogPos, TreeConfiguration treeConfiguration) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel levelSimulatedReader, BiConsumer<BlockPos, BlockState> biConsumer, RandomSource randomSource, int treeHeight, BlockPos lowestLogPos, TreeFeature treeConfiguration) {
         Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(randomSource);
         int j = treeHeight - 1;
         BlockPos.MutableBlockPos mutableBlockPos = lowestLogPos.mutable();
         BlockPos blockPos2 = mutableBlockPos.below();
         if(this.isDirt(levelSimulatedReader,blockPos2)){
-            biConsumer.accept(blockPos2,treeConfiguration.dirtProvider.getState(randomSource,blockPos2));
+            biConsumer.accept(blockPos2,treeConfiguration.belowTrunkProvider().value().getState(levelSimulatedReader, randomSource,blockPos2));
         }
         List<FoliagePlacer.FoliageAttachment> list = Lists.newArrayList();
 
@@ -77,7 +77,7 @@ public class CoconutTreeTrunkPlacer extends TrunkPlacer {
         return list;
     }
 
-    private boolean isDirt(LevelSimulatedReader levelSimulatedReader, BlockPos blockPos) {
-        return levelSimulatedReader.isStateAtPosition(blockPos, Feature::isDirt);
+    private boolean isDirt(WorldGenLevel levelSimulatedReader, BlockPos blockPos) {
+        return levelSimulatedReader.isStateAtPosition(blockPos, state -> state.is(net.minecraft.tags.BlockTags.DIRT));
     }
 }

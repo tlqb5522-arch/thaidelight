@@ -140,7 +140,7 @@ public class DurianCakeBlock extends Block {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos) {
+    protected int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos, Direction analogDirection) {
         return CakeBlock.getOutputSignal(blockState.getValue(BITES));
     }
 

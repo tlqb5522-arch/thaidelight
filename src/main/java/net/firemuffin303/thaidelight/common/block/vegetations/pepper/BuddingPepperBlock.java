@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.pepper;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.firemuffin303.thaidelight.common.block.vegetations.pepper.PepperCropBlock;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
@@ -67,12 +68,12 @@ public class BuddingPepperBlock extends BuddingBushBlock implements Bonemealable
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return true;
     }
 
@@ -81,7 +82,7 @@ public class BuddingPepperBlock extends BuddingBushBlock implements Bonemealable
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource bonemealSource) {
         int maxAge = getMaxAge();
         int ageGrowth = Math.min(getAge(state) + getBonemealAgeIncrease(level), 7);
         if (ageGrowth <= maxAge) {

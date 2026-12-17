@@ -1,5 +1,17 @@
 package net.firemuffin303.thaidelight.common.registry;
 
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.core.cauldron.CauldronInteractions;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionResult;
+
 import net.firemuffin303.thaidelight.common.block.cauldron.FermentedFishCauldronBlock;
 import net.firemuffin303.thaidelight.common.block.cauldron.CoconutCauldron;
 import net.firemuffin303.thaidelight.common.block.cauldron.CoconutMilkCauldron;
@@ -22,9 +34,9 @@ import java.util.Map;
 import static net.minecraft.core.cauldron.CauldronInteraction.*;
 
 public class ModCauldronInteraction {
-    static InteractionMap FERMENTED_FISH = CauldronInteraction.newInteractionMap("fermented_fish");
-    public static InteractionMap COCONUT = CauldronInteraction.newInteractionMap("coconut");
-    public static InteractionMap COCONUT_MILK = CauldronInteraction.newInteractionMap("coconut_milk");
+    public static final Map<Item, CauldronInteraction> FERMENTED_FISH = new HashMap<>();
+    public static final Map<Item, CauldronInteraction> COCONUT = new HashMap<>();
+    public static final Map<Item, CauldronInteraction> COCONUT_MILK = new HashMap<>();
 
     public static CauldronInteraction MAKE_FERMENTED_FISH = ((blockState, level, blockPos, player, interactionHand, itemStack) -> {
         if(!level.isClientSide()) {
@@ -42,8 +54,8 @@ public class ModCauldronInteraction {
 
     public static CauldronInteraction SET_COCONUT_CAULDRON = (blockState, level, blockPos, player, interactionHand, itemStack) -> {
         if(!player.isCreative()){
-            if(itemStack.getItem().hasCraftingRemainingItem()){
-                player.setItemInHand(interactionHand, ItemUtils.createFilledResult(itemStack,player,new ItemStack(itemStack.getItem().getCraftingRemainingItem(),1)));
+            if(itemStack.getCraftingRemainder() != null){
+                player.setItemInHand(interactionHand, ItemUtils.createFilledResult(itemStack,player,itemStack.getCraftingRemainder().create()));
             }else{
                 itemStack.shrink(1);
             }
@@ -59,8 +71,8 @@ public class ModCauldronInteraction {
         int cauldronLevel = blockState.getValue(CoconutCauldron.LEVEL);
         if(itemStack.is(ModTags.COCONUT)){
             if(!player.isCreative()){
-                if(itemStack.getItem().hasCraftingRemainingItem()){
-                    player.setItemInHand(interactionHand, ItemUtils.createFilledResult(itemStack,player,new ItemStack(itemStack.getItem().getCraftingRemainingItem(),1)));
+                if(itemStack.getCraftingRemainder() != null){
+                    player.setItemInHand(interactionHand, ItemUtils.createFilledResult(itemStack,player,itemStack.getCraftingRemainder().create()));
                 }else{
                     itemStack.shrink(1);
                 }
@@ -79,7 +91,7 @@ public class ModCauldronInteraction {
 
     public static CauldronInteraction MAKE_COCONUT_MILK = ((blockState, level, blockPos, player, interactionHand, itemStack) ->{
         if(blockState.getValue(CoconutCauldron.LEVEL) == 3){
-            return emptyBucket(level,blockPos,player,interactionHand,itemStack,
+            return CauldronInteractions.emptyBucket(level,blockPos,player,interactionHand,itemStack,
                     ModBlocks.COCONUT_MILK_CAULDRON.get().defaultBlockState().setValue(CoconutMilkCauldron.LEVEL, 3),
                     SoundEvents.BUCKET_EMPTY);
         }
@@ -98,12 +110,15 @@ public class ModCauldronInteraction {
         return InteractionResult.SUCCESS;
     };
 
-    public static void init(){
-        CauldronInteraction.addDefaultInteractions(FERMENTED_FISH.map());
-        CauldronInteraction.addDefaultInteractions(COCONUT.map());
-        CauldronInteraction.addDefaultInteractions(COCONUT_MILK.map());
+    /** Tra bảng tương tác riêng của vạc Thai's; không có thì để vạc vanilla xử lý (xô nước, xô dung nham...). */
+    public static InteractionResult use(Map<Item, CauldronInteraction> map, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
+        CauldronInteraction interaction = map.get(stack.getItem());
+        return interaction == null ? null : interaction.interact(state, level, pos, player, hand, stack);
+    }
 
-        FERMENTED_FISH.map().put(Items.BOWL,(blockState, level, blockPos, player, interactionHand, itemStack) -> {
+    public static void init(){
+
+        FERMENTED_FISH.put(Items.BOWL,(blockState, level, blockPos, player, interactionHand, itemStack) -> {
             if(blockState.getValue(FermentedFishCauldronBlock.FERMENT) == 2){
                 if(!level.isClientSide()){
                     Item item = itemStack.getItem();
@@ -121,7 +136,7 @@ public class ModCauldronInteraction {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         });
 
-        COCONUT.map().put(Items.BOWL,(blockState, level, blockPos, player, interactionHand, itemStack) -> {
+        COCONUT.put(Items.BOWL,(blockState, level, blockPos, player, interactionHand, itemStack) -> {
             if(!level.isClientSide()){
                 Item item = itemStack.getItem();
                 player.setItemInHand(interactionHand, ItemUtils.createFilledResult(itemStack,player,new ItemStack(ModItems.COCONUT_SLICE.get(),1)));
@@ -133,10 +148,10 @@ public class ModCauldronInteraction {
             }
             return InteractionResult.SUCCESS;
         });
-        COCONUT.map().put(Items.WATER_BUCKET,MAKE_COCONUT_MILK);
+        COCONUT.put(Items.WATER_BUCKET,MAKE_COCONUT_MILK);
 
 
-        COCONUT_MILK.map().put(Items.GLASS_BOTTLE, (blockState, level, blockPos, player, interactionHand, itemStack) -> {
+        COCONUT_MILK.put(Items.GLASS_BOTTLE, (blockState, level, blockPos, player, interactionHand, itemStack) -> {
             if(!level.isClientSide()){
                 Item item = itemStack.getItem();
                 player.setItemInHand(interactionHand, ItemUtils.createFilledResult(itemStack,player,new ItemStack(ModItems.COCONUT_MILK_BOTTLE.get(),1)));

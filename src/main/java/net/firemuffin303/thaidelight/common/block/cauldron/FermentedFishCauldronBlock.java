@@ -1,5 +1,13 @@
 package net.firemuffin303.thaidelight.common.block.cauldron;
 
+import net.minecraft.core.Direction;
+import net.firemuffin303.thaidelight.common.registry.ModCauldronInteraction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.registry.ModMobEffects;
@@ -10,7 +18,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -33,20 +41,15 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import java.util.Map;
 
 public class FermentedFishCauldronBlock extends AbstractCauldronBlock {
-    public static final MapCodec<CauldronBlock> CODEC = simpleCodec(CauldronBlock::new);
     public static final IntegerProperty FERMENT;
     public static final IntegerProperty LEVEL;
     public static final int MAX_FERMENT_LEVEL = 2;
     private static final int MAX_FERMENTING_TIME = 6000; // 5 Min
     private static final int MIN_FERMENTING_TIME = 2400; // 5 Min
 
-    @Override
-    protected MapCodec<? extends AbstractCauldronBlock> codec() {
-        return CODEC;
-    }
 
-    public FermentedFishCauldronBlock(Properties properties, CauldronInteraction.InteractionMap map) {
-        super(properties, map);
+    public FermentedFishCauldronBlock(Properties properties) {
+        super(properties, CauldronInteractions.EMPTY);
         this.registerDefaultState((BlockState) this.stateDefinition.any().setValue(FERMENT,0));
         this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL,1));
     }
@@ -80,7 +83,7 @@ public class FermentedFishCauldronBlock extends AbstractCauldronBlock {
 
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier effectApplier, boolean intersects) {
-        if (this.isEntityInsideContent(blockState,blockPos,entity) && !level.isClientSide()){
+        if (intersects && !level.isClientSide()){
             if(entity instanceof LivingEntity livingEntity){
                 int duration = 10*20;
                 switch (blockState.getValue(FERMENT)){
@@ -94,7 +97,7 @@ public class FermentedFishCauldronBlock extends AbstractCauldronBlock {
 
             if(entity.isOnFire()){
                 entity.clearFire();
-                if (entity.mayInteract(level, blockPos)) {
+                if ((level instanceof ServerLevel serverLevelHit && entity.mayInteract(serverLevelHit, blockPos))) {
                     this.handleEntityOnFireInside(blockState, level, blockPos);
                 }
             }
@@ -123,7 +126,7 @@ public class FermentedFishCauldronBlock extends AbstractCauldronBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos) {
+    protected int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos, net.minecraft.core.Direction direction) {
         return Mth.ceil(blockState.getValue(FERMENT) * 7.5f);
     }
 
@@ -134,8 +137,15 @@ public class FermentedFishCauldronBlock extends AbstractCauldronBlock {
             double f = (double)blockPos.getZ() + 0.5;
 
 
-            level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, FastColor.ARGB32.color(255, 0xa5997c)),d, e,f,1.0f,1.0f,1.0f);
+            level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, ARGB.color(255, 0xa5997c)),d, e,f,1.0f,1.0f,1.0f);
         }
+    }
+
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        InteractionResult result = ModCauldronInteraction.use(ModCauldronInteraction.FERMENTED_FISH, blockState, level, blockPos, player, interactionHand, itemStack);
+        return result != null ? result : super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
     @Override

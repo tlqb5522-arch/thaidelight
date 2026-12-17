@@ -1,5 +1,6 @@
 package net.firemuffin303.thaidelight.common.block.vegetations.mango;
 
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.block.FallableExtension;
@@ -32,7 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
@@ -42,10 +43,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class HangingMangoBlock extends FallingBlock implements SimpleWaterloggedBlock, BonemealableBlock, FallableExtension {
-    public static final MapCodec<HangingMangoBlock> CODEC = simpleCodec(HangingMangoBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     protected static final VoxelShape[] SHAPES = {
             Block.box(6.0, 0.0, 6.0,10.0, 6.0, 10.0),
@@ -67,10 +67,6 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
         );
     }
 
-    @Override
-    protected MapCodec<? extends FallingBlock> codec() {
-        return CODEC;
-    }
 
 
     @Override
@@ -110,7 +106,7 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
     public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         if (
                 shouldFall(serverLevel.getBlockState(blockPos.above())) &&
-                blockPos.getY() >= serverLevel.getMinBuildHeight() &&
+                blockPos.getY() >= serverLevel.getMinY() &&
                 blockState.getValue(AGE) == 2
         ) {
             FallingBlockEntity fallingBlockEntity = FallingBlockEntity.fall(serverLevel, blockPos, blockState);
@@ -121,8 +117,8 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
     @Override
     public void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
         BlockPos blockPos = blockHitResult.getBlockPos();
-        if (!level.isClientSide() && projectile.mayInteract(level, blockPos) &&
-                projectile.getType().is(EntityTypeTags.IMPACT_PROJECTILES) &&
+        if (level instanceof ServerLevel serverLevelHit && projectile.mayInteract(serverLevelHit, blockPos) &&
+                projectile.is(EntityTypeTags.IMPACT_PROJECTILES) &&
                 level.getBlockState(blockPos.below()).isAir() && blockState.getValue(AGE) == 2) {
 
             FallingBlockEntity fallingBlockEntity = FallingBlockEntity.fall(level, blockPos, blockState);
@@ -175,17 +171,17 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
 
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return blockState.getValue(AGE) < 2;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return blockState.getValue(AGE) < 2;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         if(blockState.getValue(AGE) < 2){
             serverLevel.setBlock(blockPos,blockState.cycle(AGE),2);
         }

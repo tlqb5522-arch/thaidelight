@@ -34,7 +34,6 @@ import org.jetbrains.annotations.Nullable;
 public class SmallDurianBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, Stackable {
     public static IntegerProperty STACKS = IntegerProperty.create("durians",1,3);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    public static final MapCodec<SmallDurianBlock> CODEC = simpleCodec(SmallDurianBlock::new);
 
     public SmallDurianBlock(Properties properties) {
         super(properties);
@@ -45,10 +44,6 @@ public class SmallDurianBlock extends HorizontalDirectionalBlock implements Simp
         );
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {

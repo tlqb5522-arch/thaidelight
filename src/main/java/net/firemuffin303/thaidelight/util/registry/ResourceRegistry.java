@@ -52,8 +52,10 @@ public final class ResourceRegistry<T> {
         return (RegistryHolder<V>) (Object) new RegistryHolder<>(key, Registry.registerForHolder(registry, key, value));
     }
 
+    @SuppressWarnings("unchecked")
     public Holder<T> registerHolder(String id, Supplier<? extends T> supplier) {
-        return register(id, supplier::get).holder();
+        RegistryHolder<T> holder = register(id, () -> (T) supplier.get());
+        return holder.holder();
     }
 
     public void init() {
