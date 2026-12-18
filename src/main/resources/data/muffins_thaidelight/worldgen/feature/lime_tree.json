@@ -7,7 +7,9 @@
     "offset": 0,
     "radius": 2
   },
-  "foliage_provider": "muffins_thaidelight:durian",
+  "foliage_provider": {
+    "id": "muffins_thaidelight:durian"
+  },
   "ignore_vines": true,
   "minimum_size": {
     "type": "minecraft:two_layers_feature_size",

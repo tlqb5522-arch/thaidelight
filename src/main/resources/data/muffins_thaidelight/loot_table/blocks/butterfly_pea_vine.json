@@ -39,7 +39,9 @@
                 },
                 {
                   "type": "minecraft:limit_count",
-                  "limit": 4
+                  "limit": {
+                    "max": 4
+                  }
                 }
               ],
               "name": "muffins_thaidelight:butterfly_pea"
@@ -81,7 +83,9 @@
             },
             {
               "type": "minecraft:limit_count",
-              "limit": 5
+              "limit": {
+                "max": 5
+              }
             }
           ],
           "name": "muffins_thaidelight:butterfly_pea_seeds"

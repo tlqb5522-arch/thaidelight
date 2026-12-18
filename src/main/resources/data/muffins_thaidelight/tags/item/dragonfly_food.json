@@ -1,6 +1,9 @@
 {
   "values": [
     "minecraft:spider_eye",
-    "#alexsmobs:insect_items"
+    {
+      "id": "#alexsmobs:insect_items",
+      "required": false
+    }
   ]
 }

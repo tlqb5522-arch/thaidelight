@@ -4,7 +4,7 @@
   "group": "hanging_sign",
   "key": {
     "#": "muffins_thaidelight:stripped_durian_log",
-    "X": "minecraft:chain"
+    "X": "minecraft:iron_chain"
   },
   "pattern": [
     "X X",

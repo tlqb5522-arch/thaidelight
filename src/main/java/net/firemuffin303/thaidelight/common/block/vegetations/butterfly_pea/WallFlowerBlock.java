@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
-public class WallFlowerBlock extends MultifaceBlock implements SimpleWaterloggedBlock, SuspiciousEffectHolder,BonemealableBlock {
+public class WallFlowerBlock extends net.minecraft.world.level.block.MultifaceSpreadeableBlock implements SimpleWaterloggedBlock, SuspiciousEffectHolder,BonemealableBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private final MultifaceSpreader spreader = new MultifaceSpreader(this);
 
@@ -61,6 +61,7 @@ public class WallFlowerBlock extends MultifaceBlock implements SimpleWaterlogged
         return !blockPlaceContext.getItemInHand().is(ModItems.BUTTERFLY_PEA.get()) || super.canBeReplaced(blockState, blockPlaceContext);
     }
 
+    @Override
     public MultifaceSpreader getSpreader() {
         return this.spreader;
     }
@@ -71,11 +72,6 @@ public class WallFlowerBlock extends MultifaceBlock implements SimpleWaterlogged
     }
 
 
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(WATERLOGGED);
-    }
     @Override
     public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource bonemealSource) {
         return Direction.stream().anyMatch((direction) -> {
