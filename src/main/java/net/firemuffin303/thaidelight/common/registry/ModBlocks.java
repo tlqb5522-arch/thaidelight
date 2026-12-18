@@ -501,7 +501,7 @@ public class ModBlocks {
     });
 
     public static final RegistryHolder<Block> BUDDING_BUTTERFLY_PEA_BLOCK = register("budding_butterfly_pea",createButterflyPeaBlock());
-    public static final RegistryHolder<Block> BUTTERFLY_PEA_BLOCK = register("butterfly_pea_vine",() ->new ButterflyPeaVineBlock(copy(WHEAT)));
+    public static final RegistryHolder<Block> BUTTERFLY_PEA_BLOCK = register("butterfly_pea_vine",() ->new ButterflyPeaVineBlock(copy(WHEAT).mapColor(MapColor.PLANT)));
     public static final RegistryHolder<Block> BUTTERFLY_PEA_WALL = register("butterfly_pea_wall",() -> new WallFlowerBlock(copy(SPORE_BLOSSOM),MobEffects.INSTANT_HEALTH,1));
 
     public static final RegistryHolder<Block> DURIAN_CAKE = register("durian_cake",() -> new DurianCakeBlock(copy(CAKE)));
@@ -596,7 +596,7 @@ public class ModBlocks {
     private static Supplier<Block> createOmeletteBlock(Supplier<Item> serving) { return () -> new OmeletteFeastBlock(copy(CAKE), serving); }
     private static Supplier<Block> createPineappleFeastBlock() { return () -> new PineappleFriedRiceFeastBlock(copy(CAKE)); }
     private static Supplier<Block> createDurianSliceFeastBlock() { return () -> new DurianSliceFeastBlock(copy(CAKE)); }
-    private static Supplier<Block> createButterflyPeaBlock() { return () -> new BuddingButterflyPeaBlock(copy(WHEAT)); }
+    private static Supplier<Block> createButterflyPeaBlock() { return () -> new BuddingButterflyPeaBlock(copy(WHEAT).mapColor(MapColor.PLANT)); }
     private static Supplier<Block> cabinetBlock(Supplier<BlockBehaviour.Properties> properties) { return () -> new CabinetBlock(properties.get()); }
     private static Supplier<Block> createBuddingPepperBlock(Supplier<BlockBehaviour.Properties> properties) { return () -> new BuddingPepperBlock(properties.get()); }
     private static Supplier<Block> createPieBlock(Supplier<BlockBehaviour.Properties> properties, Supplier<Item> slice) { return () -> new PieBlock(properties.get(), slice); }
