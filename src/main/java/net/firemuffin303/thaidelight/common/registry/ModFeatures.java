@@ -48,17 +48,17 @@ public class ModFeatures {
     public static final ResourceKey<PlacedFeature> TREES_MANGO = placed("trees_mango");
     public static final ResourceKey<PlacedFeature> TREES_COCONUT = placed("trees_coconut");
 
-    // 26.3: (tên, cây lớn 2x2, cây thường, cây khi có hoa gần bên, cây dự phòng). Sầu riêng 2x2 do DurianSaplingBlock tự xử lý.
-    public static final TreeGrower DURIAN = new TreeGrower("muffins_thaidelight:durian", WeightedList.of(FEATURE_TALL_DURIAN_TREE),
-            WeightedList.of(FEATURE_DURIAN_TREE), WeightedList.of(FEATURE_DURAIN_TREE_BEE), FEATURE_DURIAN_TREE);
-    public static final TreeGrower MANGO = new TreeGrower("muffins_thaidelight:mango", WeightedList.of(),
-            WeightedList.<ResourceKey<Feature>>builder().add(FEATURE_MANGO_TREE, 9).add(FEATURE_FANCY_MANGO_TREE, 1).build(),
+    // 26.3: (tên, cây thường, cây lớn 2x2, cây khi có hoa gần bên, cây dự phòng) — đúng thứ tự gán trường trong TreeGrower. Sầu riêng 2x2 do DurianSaplingBlock tự xử lý.
+    public static final TreeGrower DURIAN = new TreeGrower("muffins_thaidelight:durian", WeightedList.of(FEATURE_DURIAN_TREE),
+            WeightedList.of(FEATURE_TALL_DURIAN_TREE), WeightedList.of(FEATURE_DURAIN_TREE_BEE), FEATURE_DURIAN_TREE);
+    public static final TreeGrower MANGO = new TreeGrower("muffins_thaidelight:mango",
+            WeightedList.<ResourceKey<Feature>>builder().add(FEATURE_MANGO_TREE, 9).add(FEATURE_FANCY_MANGO_TREE, 1).build(), WeightedList.of(),
             WeightedList.<ResourceKey<Feature>>builder().add(FEATURE_MANGO_TREE_BEE, 9).add(FEATURE_FANCY_MANGO_TREE_BEE, 1).build(),
             FEATURE_MANGO_TREE);
-    public static final TreeGrower COCONUT = new TreeGrower("muffins_thaidelight:coconut", WeightedList.of(),
-            WeightedList.of(FEATURE_COCONUT_TREE), WeightedList.of(FEATURE_COCONUT_TREE_BEE), FEATURE_COCONUT_TREE);
-    public static final TreeGrower PAPAYA = new TreeGrower("muffins_thaidelight:papaya", WeightedList.of(),
-            WeightedList.of(FEATURE_PAPAYA_TREE), WeightedList.of(FEATURE_PAPAYA_TREE), FEATURE_PAPAYA_TREE);
+    public static final TreeGrower COCONUT = new TreeGrower("muffins_thaidelight:coconut",
+            WeightedList.of(FEATURE_COCONUT_TREE), WeightedList.of(), WeightedList.of(FEATURE_COCONUT_TREE_BEE), FEATURE_COCONUT_TREE);
+    public static final TreeGrower PAPAYA = new TreeGrower("muffins_thaidelight:papaya",
+            WeightedList.of(FEATURE_PAPAYA_TREE), WeightedList.of(), WeightedList.of(FEATURE_PAPAYA_TREE), FEATURE_PAPAYA_TREE);
 
     private static <P extends net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer> TrunkPlacerType<P> trunk(String id, TrunkPlacerType<P> type) {
         return Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, ThaiDelight.modid(id), type);
