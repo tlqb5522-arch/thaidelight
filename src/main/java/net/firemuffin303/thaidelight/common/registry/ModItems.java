@@ -40,7 +40,6 @@ public class ModItems {
     public static final RegistryHolder<Item> PEPPER_CRATE = register("pepper_crate",() -> new BlockItem(ModBlocks.PEPPER_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> RAW_PAPAYA_CRATE = register("raw_papaya_crate",() -> new BlockItem(ModBlocks.RAW_PAPAYA_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> PAPAYA_CRATE = register("papaya_crate",() -> new BlockItem(ModBlocks.PAPAYA_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
-    public static final RegistryHolder<Item> MANGO_CRATE = register("mango_crate",() -> new BlockItem(ModBlocks.MANGO_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> HOLY_BASIL_CRATE = register("holy_basil_crate",() -> new BlockItem(ModBlocks.HOLY_BASIL_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> BASIL_CRATE = register("basil_crate",() -> new BlockItem(ModBlocks.BASIL_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> BAMBOO_SHOOT_CRATE = register("bamboo_shoot_crate",() -> new BlockItem(ModBlocks.BAMBOO_SHOOT_CRATE.get(), itemProps().useBlockDescriptionPrefix()));
@@ -160,7 +159,6 @@ public class ModItems {
     public static final RegistryHolder<Item> MANGO_BOAT = register("mango_boat",() -> new BoatItem(ModEntityTypes.MANGO_BOAT, itemProps().stacksTo(1)));
     public static final RegistryHolder<Item> MANGO_CHEST_BOAT = register("mango_chest_boat",() -> new BoatItem(ModEntityTypes.MANGO_CHEST_BOAT, itemProps().stacksTo(1)));
 
-    public static final RegistryHolder<Item> MANGO = registerFlatItem("mango",() ->new BlockItem(ModBlocks.STACKABLE_MANGO_BLOCK.get(), itemProps().food(ModFoods.MANGO.food(), ModFoods.MANGO.consumable())));
     public static final RegistryHolder<Item> MANGO_SLICE = registerFlatItem("mango_slice",() ->new Item(itemProps().food(ModFoods.MANGO_SLICE.food(), ModFoods.MANGO_SLICE.consumable())));
 
     //----- 🍐 Papaya 🍐 -----------------------------------
@@ -298,5 +296,11 @@ public class ModItems {
             return properties.component(DataComponents.CONSUMABLE, net.minecraft.world.item.component.Consumables.DEFAULT_DRINK);
         }
         return properties.food(food.food(), food.consumable());
+    }
+
+    /** Xoài dùng chung: quả Xoài của Fruits Delight (Thai's giữ cây, lá và quả treo; Fruits Delight giữ quả). */
+    public static Item mango() {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath("fruitsdelight", "mango"));
     }
 }

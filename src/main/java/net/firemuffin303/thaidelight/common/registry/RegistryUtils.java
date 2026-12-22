@@ -17,7 +17,6 @@ public class RegistryUtils {
         output.accept(ModItems.PEPPER_CRATE.get());
         output.accept(ModItems.RAW_PAPAYA_CRATE.get());
         output.accept(ModItems.PAPAYA_CRATE.get());
-        output.accept(ModItems.MANGO_CRATE.get());
         output.accept(ModItems.HOLY_BASIL_CRATE.get());
         output.accept(ModItems.BASIL_CRATE.get());
         output.accept(ModItems.BAMBOO_SHOOT_CRATE.get());
@@ -110,7 +109,6 @@ public class RegistryUtils {
         output.accept(ModItems.MANGO_CHEST_BOAT.get());
         output.accept(ModItems.MANGO_CABINET.get());
 
-        output.accept(ModItems.MANGO.get());
         output.accept(ModItems.MANGO_SLICE.get());
 
         output.accept(ModItems.PAPAYA.get());

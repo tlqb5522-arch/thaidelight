@@ -77,7 +77,7 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
 
     @Override
     public ItemStack getCloneItemStack(LevelReader levelReader, BlockPos blockPos, BlockState blockState, boolean includeData) {
-        return new ItemStack(ModItems.MANGO.get());
+        return new ItemStack(ModItems.mango());
     }
 
     @Override
@@ -191,7 +191,7 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
         serverLevel.playSound(null,blockPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS);
         BlockState afterHarvest = blockState.setValue(AGE,0);
         serverLevel.setBlock(blockPos,afterHarvest,2);
-        popResource(serverLevel,blockPos,new ItemStack(ModItems.MANGO.get()));
+        popResource(serverLevel,blockPos,new ItemStack(ModItems.mango()));
         serverLevel.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(entity, afterHarvest));
     }
 
@@ -217,7 +217,7 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
 
     @Override
     public Item asItem() {
-        return ModItems.MANGO.get();
+        return ModItems.mango();
     }
 
     @Override

@@ -68,7 +68,6 @@ public class ModBlocks {
     public static final RegistryHolder<Block> PEPPER_CRATE = registerCrate("pepper_crate");
     public static final RegistryHolder<Block> RAW_PAPAYA_CRATE = registerCrate("raw_papaya_crate");
     public static final RegistryHolder<Block> PAPAYA_CRATE = registerCrate("papaya_crate");
-    public static final RegistryHolder<Block> MANGO_CRATE = registerCrate("mango_crate");
     public static final RegistryHolder<Block> HOLY_BASIL_CRATE = registerCrate("holy_basil_crate");
     public static final RegistryHolder<Block> BASIL_CRATE = registerCrate("basil_crate");
     public static final RegistryHolder<Block> BAMBOO_SHOOT_CRATE = registerCrate("bamboo_shoot_crate");

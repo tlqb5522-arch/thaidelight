@@ -116,7 +116,7 @@ public class ThaiDelight implements ModInitializer {
         fuel.put(ModItems.COCONUT_CABINET, 300);
 
         Set<RegistryHolder<Item>> villagerFood = Set.of(ModItems.LIME, ModItems.PEPPER, ModItems.PAPAYA, ModItems.RAW_PAPAYA,
-                ModItems.DURIAN_PULP, ModItems.BASIL, ModItems.MANGO, ModItems.COCONUT_SLICE);
+                ModItems.DURIAN_PULP, ModItems.BASIL, ModItems.COCONUT_SLICE);
 
         DefaultItemComponentEvents.MODIFY.register(context -> {
             fuel.forEach((item, burnTime) -> context.modify(item.get(), builder -> builder.set(DataComponents.COOKING_FUEL,
