@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:tree",
+  "decorators": [
+    {
+      "type": "muffins_thaidelight:papaya",
+      "probability": 0.8
+    }
+  ],
+  "foliage_placer": {
+    "type": "muffins_thaidelight:papaya_foliage_placer",
+    "height": 2,
+    "offset": 0,
+    "radius": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 3,
+      "min_inclusive": 2
+    },
+    "stem_provider": {
+      "id": "muffins_thaidelight:papaya_leaves_stem",
+      "properties": {
+        "papaya_leaves_facing": "up",
+        "waterlogged": "false"
+      }
+    }
+  },
+  "foliage_provider": {
+    "id": "muffins_thaidelight:papaya_leaves",
+    "properties": {
+      "papaya_leaves_facing": "up",
+      "waterlogged": "false"
+    }
+  },
+  "ignore_vines": true,
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 0,
+    "upper_size": 1
+  },
+  "trunk_placer": {
+    "type": "minecraft:straight_trunk_placer",
+    "base_height": 3,
+    "height_rand_a": 1,
+    "height_rand_b": 1
+  },
+  "trunk_provider": {
+    "id": "muffins_thaidelight:papaya_log",
+    "properties": {
+      "axis": "y",
+      "bottom": "false"
+    }
+  },
+  "below_trunk_provider": "minecraft:soil_beneath_tree"
+}
