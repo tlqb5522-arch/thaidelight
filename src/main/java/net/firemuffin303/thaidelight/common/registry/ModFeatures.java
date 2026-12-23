@@ -60,14 +60,11 @@ public class ModFeatures {
     public static final ResourceKey<Feature> SAPLING_PAPAYA_TREE = feature("sapling_papaya_tree");
 
     // 26.3: (tên, cây thường, cây lớn 2x2, cây khi có hoa gần bên, cây dự phòng) — đúng thứ tự gán trường trong TreeGrower. Sầu riêng 2x2 do DurianSaplingBlock tự xử lý.
-    public static final TreeGrower DURIAN = new TreeGrower("muffins_thaidelight:durian", WeightedList.of(SAPLING_DURIAN_TREE),
+    public static final TreeGrower DURIAN = new TreeGrower(WeightedList.of(SAPLING_DURIAN_TREE),
             WeightedList.of(SAPLING_TALL_DURIAN_TREE), WeightedList.of(SAPLING_DURIAN_TREE_BEE), SAPLING_DURIAN_TREE);
-    public static final TreeGrower MANGO = new TreeGrower("muffins_thaidelight:mango",
-            WeightedList.of(SAPLING_MANGO_TREE), WeightedList.of(), WeightedList.of(SAPLING_MANGO_TREE_BEE), SAPLING_MANGO_TREE);
-    public static final TreeGrower COCONUT = new TreeGrower("muffins_thaidelight:coconut",
-            WeightedList.of(SAPLING_COCONUT_TREE), WeightedList.of(), WeightedList.of(SAPLING_COCONUT_TREE_BEE), SAPLING_COCONUT_TREE);
-    public static final TreeGrower PAPAYA = new TreeGrower("muffins_thaidelight:papaya",
-            WeightedList.of(SAPLING_PAPAYA_TREE), WeightedList.of(), WeightedList.of(SAPLING_PAPAYA_TREE), SAPLING_PAPAYA_TREE);
+    public static final TreeGrower MANGO = new TreeGrower(WeightedList.of(SAPLING_MANGO_TREE), WeightedList.of(), WeightedList.of(SAPLING_MANGO_TREE_BEE), SAPLING_MANGO_TREE);
+    public static final TreeGrower COCONUT = new TreeGrower(WeightedList.of(SAPLING_COCONUT_TREE), WeightedList.of(), WeightedList.of(SAPLING_COCONUT_TREE_BEE), SAPLING_COCONUT_TREE);
+    public static final TreeGrower PAPAYA = new TreeGrower(WeightedList.of(SAPLING_PAPAYA_TREE), WeightedList.of(), WeightedList.of(SAPLING_PAPAYA_TREE), SAPLING_PAPAYA_TREE);
 
     private static <P extends net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer> TrunkPlacerType<P> trunk(String id, TrunkPlacerType<P> type) {
         return Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, ThaiDelight.modid(id), type);

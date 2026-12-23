@@ -79,7 +79,7 @@ public class BuddingButterflyPeaBlock extends BuddingBushBlock implements Boneme
         if (ageGrowth <= maxAge) {
             level.setBlockAndUpdate(pos, state.setValue(BUDDING_AGE, ageGrowth));
         } else {
-            int remainingGrowth = Mth.clamp(ageGrowth - maxAge - 1,0,2);
+            int remainingGrowth = Math.clamp(ageGrowth - maxAge - 1,0,2);
             level.setBlockAndUpdate(pos, ModBlocks.BUTTERFLY_PEA_BLOCK.get().defaultBlockState().setValue(ButterflyPeaVineBlock.VINE_AGE, remainingGrowth));
         }
     }

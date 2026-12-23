@@ -99,7 +99,7 @@ public class DurianCakeBlock extends Block {
         Direction direction = player.getDirection().getOpposite();
         ModUtils.spawnItemEntity(level, new ItemStack(ModItems.DURIAN_CAKE_SLICE.get()), pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5,
                 direction.getStepX() * 0.15, 0.05, direction.getStepZ() * 0.15);
-        level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+        level.playSound(null, pos, SoundEvents.WOOL.breakSound().orElseThrow().value(), SoundSource.PLAYERS, 0.8F, 0.8F);
         return InteractionResult.SUCCESS;
     }
 

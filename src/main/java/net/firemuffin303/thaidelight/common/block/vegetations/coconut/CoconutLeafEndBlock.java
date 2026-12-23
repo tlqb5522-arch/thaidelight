@@ -93,7 +93,7 @@ public class CoconutLeafEndBlock extends Block implements SimpleWaterloggedBlock
 
     @Override
     public FluidState getFluidState(BlockState blockState) {
-        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     @Override

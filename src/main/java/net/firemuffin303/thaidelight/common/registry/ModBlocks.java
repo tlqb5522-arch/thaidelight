@@ -61,7 +61,7 @@ public class ModBlocks {
     public static final ArrayList<RegistryHolder<Block>> CABINET = new ArrayList<>();
 
     //Functional Block
-    public static final RegistryHolder<Block> MORTAR = register("mortar",() -> new MortarBlock(blockProps().mapColor(MapColor.TERRACOTTA_RED).strength(0.5f,6.0f).noOcclusion().sound(SoundType.DECORATED_POT)));
+    public static final RegistryHolder<Block> MORTAR = register("mortar",() -> new MortarBlock(blockProps().mapColor(MapColor.TERRACOTTA_RED).strength(0.5f,6.0f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.DECORATED_POT)));
 
     //Crate
     public static final RegistryHolder<Block> LIME_CRATE = registerCrate("lime_crate");
@@ -81,34 +81,34 @@ public class ModBlocks {
 
     //# Crops
     //## Lime
-    public static final RegistryHolder<Block> LIME_PLANT = register("lime_plant",() -> new LimePlantBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().noCollision().sound(SoundType.AZALEA_LEAVES).ignitedByLava().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> LIME_PLANT = register("lime_plant",() -> new LimePlantBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().noCollision().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AZALEA_LEAVES).ignitedByLava().pushReaction(PushReaction.POPPED)));
 
     public static final RegistryHolder<Block> LIME_SAPLING = register("lime_sapling",() -> new LimeSaplingBlock(copy(OAK_SAPLING)));
     public static final RegistryHolder<Block> POTTED_LIME_SAPLING = register("potted_lime_sapling",() ->  flowerPot(ModBlocks.LIME_SAPLING.get()));
-    public static final RegistryHolder<Block> LIME_BLOCK = register("lime_block",() -> new LimeBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> LIME_BLOCK = register("lime_block",() -> new LimeBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
 
     public static final RegistryHolder<Block> PEPPER_CROP = register("pepper_crop",() -> new PepperCropBlock(copy(Blocks.POTATOES)));
     public static final RegistryHolder<Block> BUDDING_PEPPER_CROP = register("budding_pepper_crop",createBuddingPepperBlock(() -> copy(POTATOES)));
 
     //Durian
-    public static final RegistryHolder<Block> DURIAN_SAPLING = register("durian_sapling",() ->  new SaplingBlock(ModFeatures.DURIAN, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> DURIAN_SAPLING = register("durian_sapling",() ->  new SaplingBlock(ModFeatures.DURIAN, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> POTTED_DURIAN_SAPLING = register("potted_durian_sapling",() -> flowerPot(DURIAN_SAPLING.get()));
-    public static final RegistryHolder<Block> DURIAN_FLOWER = register("durian_flower",() -> new DurianFlowerBlock(blockProps().mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.SPORE_BLOSSOM).pushReaction(PushReaction.POPPED).randomTicks()));
+    public static final RegistryHolder<Block> DURIAN_FLOWER = register("durian_flower",() -> new DurianFlowerBlock(blockProps().mapColor(MapColor.PLANT).instabreak().noCollision().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.SPORE_BLOSSOM).pushReaction(PushReaction.POPPED).randomTicks()));
 
-    public static final RegistryHolder<Block> HANGING_DURIAN = register("hanging_durian",() -> new HangingDurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED).randomTicks()));
+    public static final RegistryHolder<Block> HANGING_DURIAN = register("hanging_durian",() -> new HangingDurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED).randomTicks()));
 
     public static final RegistryHolder<Block> SMALL_DURIAN_BLOCK = register("small_durian",() -> new SmallDurianBlock(
-            blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
-    public static final RegistryHolder<Block> DURIAN_BLOCK = register("durian",() -> new DurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED)));
+            blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> DURIAN_BLOCK = register("durian",() -> new DurianBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> DURIAN_LEAVES = register("durian_leaves",() -> new DurianLeaveBlock(copy(Blocks.OAK_LEAVES)));
 
     //Durian Woodset
     public static final RegistryHolder<Block> DURIAN_LOG = register("durian_log",() ->  log(MapColor.COLOR_LIGHT_GREEN, MapColor.COLOR_RED));
-    public static final RegistryHolder<Block> DURIAN_WOOD = register("durian_wood",() -> new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryHolder<Block> DURIAN_WOOD = register("durian_wood",() -> new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> STRIPPED_DURIAN_LOG = register("stripped_durian_log", () ->  log(MapColor.COLOR_RED,MapColor.COLOR_RED));
-    public static final RegistryHolder<Block> STRIPPED_DURIAN_WOOD = register("stripped_durian_wood",() -> new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryHolder<Block> STRIPPED_DURIAN_WOOD = register("stripped_durian_wood",() -> new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> DURIAN_PLANKS = register("durian_planks",() -> new Block(blockProps()
-            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(SoundType.WOOD).ignitedByLava()));
+            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> DURIAN_STAIRS = register("durian_stairs",() ->  new StairBlock(DURIAN_PLANKS.get().defaultBlockState(), copy(DURIAN_PLANKS.get())));
     public static final RegistryHolder<Block> DURIAN_SLAB = register("durian_slab",() -> new SlabBlock(copy(DURIAN_PLANKS.get())));
     public static final RegistryHolder<Block> DURIAN_FENCE = register("durian_fence", () -> new FenceBlock(copy(DURIAN_PLANKS.get())));
@@ -159,7 +159,7 @@ public class ModBlocks {
                     .forceSolidOn()
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .strength(1.0f)
                     .ignitedByLava()));
 
@@ -168,7 +168,7 @@ public class ModBlocks {
                     .forceSolidOn()
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .strength(1.0f)
                     .ignitedByLava()));
 
@@ -177,7 +177,7 @@ public class ModBlocks {
                     .forceSolidOn()
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .strength(1.0f)
                     .ignitedByLava()));
 
@@ -185,19 +185,19 @@ public class ModBlocks {
                     .forceSolidOn()
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .strength(1.0f)
                     .ignitedByLava()));
 
     public static final RegistryHolder<Block> DURIAN_CABINET = registerCabinet("durian_cabinet");
     public static final RegistryHolder<Block> DURIAN_PEEL_BLOCK = register("durian_peel_block",() ->new Block(blockProps()
-            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(SoundType.WOOD).ignitedByLava()));
+            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
 
 
     //----------------------Coconut
-    public static final RegistryHolder<Block> COCONUT = register("coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
-    public static final RegistryHolder<Block> STRIPPED_COCONUT = register("stripped_coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_BROWN).strength(1.0f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
-    public static final RegistryHolder<Block> COCONUT_SAPLING_CROP = register("coconut_sapling_crop",() ->new CoconutSaplingCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> COCONUT = register("coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> STRIPPED_COCONUT = register("stripped_coconut",() ->new CoconutBlock(blockProps().mapColor(MapColor.COLOR_BROWN).strength(1.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> COCONUT_SAPLING_CROP = register("coconut_sapling_crop",() ->new CoconutSaplingCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.CROP).pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> COCONUT_SAPLING = register("coconut_sapling",() ->new CoconutSaplingBlock(copy(OAK_SAPLING)){
         @Override
         public boolean mayPlaceOn(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
@@ -208,7 +208,7 @@ public class ModBlocks {
     public static final RegistryHolder<Block> COCONUT_LEAF = register("coconut_leaf",() ->new CoconutLeafBlock(blockProps()
             .mapColor(MapColor.PLANT)
             .strength(0.2F)
-            .sound(SoundType.GRASS)
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
@@ -219,7 +219,7 @@ public class ModBlocks {
     public static final RegistryHolder<Block> COCONUT_LEAF_END = register("coconut_leaf_end",() ->new CoconutLeafEndBlock(dropLike(ModBlocks.COCONUT_LEAF)
             .mapColor(MapColor.PLANT)
             .strength(0.2F)
-            .sound(SoundType.GRASS)
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
@@ -230,7 +230,7 @@ public class ModBlocks {
     public static final RegistryHolder<Block> BUDDING_COCONUT_LEAF = register("budding_coconut_leaf",() ->new BuddingCoconutLeafBlock(blockProps()
             .mapColor(MapColor.PLANT)
             .strength(0.2F)
-            .sound(SoundType.GRASS)
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
@@ -240,16 +240,16 @@ public class ModBlocks {
             .isRedstoneConductor((b,a,c) -> false)
             .randomTicks()));
 
-    public static final RegistryHolder<Block> COCONUT_LEAF_BLOCK = register("coconut_leaf_block",() ->new BundledCoconutLeafBlock(blockProps().mapColor(MapColor.COLOR_GREEN).strength(0.5F, 2.5F).sound(SoundType.GRASS)));
+    public static final RegistryHolder<Block> COCONUT_LEAF_BLOCK = register("coconut_leaf_block",() ->new BundledCoconutLeafBlock(blockProps().mapColor(MapColor.COLOR_GREEN).strength(0.5F, 2.5F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)));
 
     public static final RegistryHolder<Block> COCONUT_LOG = register("coconut_log",() -> log(MapColor.COLOR_BROWN,MapColor.COLOR_YELLOW));
     public static final RegistryHolder<Block> COCONUT_WOOD = register("coconut_wood",() ->new RotatedPillarBlock(blockProps()
-            .mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+            .mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> STRIPPED_COCONUT_LOG = register("stripped_coconut_log", () ->log(MapColor.COLOR_RED,MapColor.COLOR_RED));
     public static final RegistryHolder<Block> STRIPPED_COCONUT_WOOD = register("stripped_coconut_wood",() ->new RotatedPillarBlock(blockProps()
-            .mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+            .mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> COCONUT_PLANKS = register("coconut_planks",() ->new Block(blockProps()
-            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(SoundType.WOOD).ignitedByLava()));
+            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> COCONUT_STAIRS = register("coconut_stairs",() ->new StairBlock(COCONUT_PLANKS.get().defaultBlockState(),copy(COCONUT_PLANKS.get())));
     public static final RegistryHolder<Block> COCONUT_SLAB = register("coconut_slab",() ->new SlabBlock(copy(COCONUT_PLANKS.get())));
     public static final RegistryHolder<Block> COCONUT_FENCE = register("coconut_fence",() ->new FenceBlock(copy(COCONUT_PLANKS.get())));
@@ -299,7 +299,7 @@ public class ModBlocks {
                     .forceSolidOn()
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .strength(1.0f)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> COCONUT_WALL_SIGN = register("coconut_wall_sign",() -> new WallSignBlock(ModBlockSetTypes.COCONUT_WOOD_TYPE, dropLike(ModBlocks.COCONUT_SIGN).mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -307,7 +307,7 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> COCONUT_HANGING_SIGN = register("coconut_hanging_sign", () -> new CeilingHangingSignBlock(ModBlockSetTypes.COCONUT_WOOD_TYPE, blockProps()
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -315,7 +315,7 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> COCONUT_WALL_HANGING_SIGN = register("coconut_wall_hanging_sign",() -> new WallHangingSignBlock(ModBlockSetTypes.COCONUT_WOOD_TYPE, dropLike(ModBlocks.COCONUT_HANGING_SIGN)
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -323,32 +323,32 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> COCONUT_CABINET = registerCabinet("coconut_cabinet");
-    public static final RegistryHolder<Block> COCONUT_LEAF_CARPET = register("coconut_leaf_carpet",() ->new CarpetBlock(blockProps().mapColor(MapColor.COLOR_GREEN).strength(0.1f).sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> COCONUT_LEAF_CARPET = register("coconut_leaf_carpet",() ->new CarpetBlock(blockProps().mapColor(MapColor.COLOR_GREEN).strength(0.1f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.MOSS_CARPET).pushReaction(PushReaction.POPPED)));
 
     //----------------- Mango -----------
     public static final RegistryHolder<Block> MANGO_SAPLING = register("mango_sapling",() ->new SaplingBlock(ModFeatures.MANGO,copy(OAK_SAPLING)));
     public static final RegistryHolder<Block> POTTED_MANGO_SAPLING = register("potted_mango_sapling",() ->flowerPot(ModBlocks.MANGO_SAPLING.get()));
     public static final RegistryHolder<Block> MANGO_LEAVES = register("mango_leaves",() ->new MangoLeavesBlock(copy(Blocks.OAK_LEAVES)));
-    public static final RegistryHolder<Block> STACKABLE_MANGO_BLOCK = register("stackable_mango_block",() -> new StackableMangoBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> STACKABLE_MANGO_BLOCK = register("stackable_mango_block",() -> new StackableMangoBlock(blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> HANGING_MANGO_BLOCK = register("mango_block",() ->new HangingMangoBlock(
             blockProps()
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
                     .strength(1.0F)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .pushReaction(PushReaction.POPPED)
                     .noOcclusion()
                     .instabreak()
                     .randomTicks()));
 
     public static final RegistryHolder<Block> MANGO_LOG = register("mango_log",() -> log(MapColor.COLOR_BROWN,MapColor.COLOR_YELLOW));
-    public static final RegistryHolder<Block> MANGO_WOOD = register("mango_wood",() ->new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryHolder<Block> MANGO_WOOD = register("mango_wood",() ->new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> STRIPPED_MANGO_LOG = register("stripped_mango_log",() -> log(MapColor.COLOR_YELLOW,MapColor.COLOR_YELLOW));
-    public static final RegistryHolder<Block> STRIPPED_MANGO_WOOD = register("stripped_mango_wood",() -> new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryHolder<Block> STRIPPED_MANGO_WOOD = register("stripped_mango_wood",() -> new RotatedPillarBlock(blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> MANGO_PLANKS = register("mango_planks",() -> new Block(blockProps()
-            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(SoundType.WOOD).ignitedByLava()));
+            .mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(2.0f,3.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> MANGO_STAIRS = register("mango_stairs",() ->new StairBlock(MANGO_PLANKS.get().defaultBlockState(),copy(MANGO_PLANKS.get())));
     public static final RegistryHolder<Block> MANGO_SLAB = register("mango_slab",() ->new SlabBlock(copy(MANGO_PLANKS.get())));
     public static final RegistryHolder<Block> MANGO_FENCE = register("mango_fence",() ->new FenceBlock(copy(MANGO_PLANKS.get())));
@@ -399,7 +399,7 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> MANGO_WALL_SIGN = register("mango_wall_sign",() -> new WallSignBlock(ModBlockSetTypes.MANGO_WOOD_TYPE, dropLike(ModBlocks.MANGO_SIGN)
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -407,7 +407,7 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> MANGO_HANGING_SIGN = register("mango_hanging_sign",() -> new CeilingHangingSignBlock(ModBlockSetTypes.MANGO_WOOD_TYPE, blockProps()
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -415,7 +415,7 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> MANGO_WALL_HANGING_SIGN = register("mango_wall_hanging_sign", () -> new WallHangingSignBlock(ModBlockSetTypes.MANGO_WOOD_TYPE, dropLike(ModBlocks.MANGO_HANGING_SIGN)
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -423,21 +423,21 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .noCollision()
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .ignitedByLava()));
     public static final RegistryHolder<Block> MANGO_CABINET = registerCabinet("mango_cabinet");
 
 
 
     //Papaya
-    public static final RegistryHolder<Block> PAPAYA_LOG = register("papaya_log",() ->new PapayaLogBlock(blockProps().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.NETHER_WOOD).ignitedByLava()));
+    public static final RegistryHolder<Block> PAPAYA_LOG = register("papaya_log",() ->new PapayaLogBlock(blockProps().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.NETHER_WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> STRIPPED_PAPAYA_LOG = register("stripped_papaya_log",() ->log(MapColor.COLOR_CYAN,MapColor.COLOR_CYAN));
-    public static final RegistryHolder<Block> PAPAYA_WOOD = register("papaya_wood",() ->new RotatedPillarBlock(blockProps().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
-    public static final RegistryHolder<Block> STRIPPED_PAPAYA_WOOD = register("stripped_papaya_wood",() ->new RotatedPillarBlock(blockProps().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryHolder<Block> PAPAYA_WOOD = register("papaya_wood",() ->new RotatedPillarBlock(blockProps().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
+    public static final RegistryHolder<Block> STRIPPED_PAPAYA_WOOD = register("stripped_papaya_wood",() ->new RotatedPillarBlock(blockProps().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
     public static final RegistryHolder<Block> PAPAYA_LEAVES = register("papaya_leaves",() ->new PapayaLeavesBlock(blockProps()
             .mapColor(MapColor.PLANT)
             .strength(0.2F)
-            .sound(SoundType.AZALEA_LEAVES)
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AZALEA_LEAVES)
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
@@ -451,7 +451,7 @@ public class ModBlocks {
     public static final RegistryHolder<Block> WALL_PAPAYA_LEAVES = register("wall_papaya_leaves",() ->new WallPapayaLeavesBlock(blockProps()
             .mapColor(MapColor.PLANT)
             .strength(0.2F)
-            .sound(SoundType.AZALEA_LEAVES)
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AZALEA_LEAVES)
             .noOcclusion()
             .isValidSpawn(ModBlocks::ocelotOrParrot)
             .isSuffocating((b,a,c) -> false)
@@ -462,25 +462,25 @@ public class ModBlocks {
 
     public static final RegistryHolder<Block> BUDDING_PAPAYA_FLOWER = register("budding_papaya_flower",() ->new BuddingPapayaFlowerBlock(blockProps()
             .mapColor(MapColor.PLANT)
-            .sound(SoundType.SPORE_BLOSSOM)
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.SPORE_BLOSSOM)
             .instabreak()
             .noCollision()
             .randomTicks()
             .pushReaction(PushReaction.POPPED)));
-    public static final RegistryHolder<Block> PAPAYA = register("papaya",() ->new PapayaBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().strength(0.2F, 3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> PAPAYA = register("papaya",() ->new PapayaBlock(blockProps().mapColor(MapColor.PLANT).randomTicks().strength(0.2F, 3.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
     public static final RegistryHolder<Block> PAPAYA_FLOWER = register("papaya_flower",() ->new PapayaFlowerBlock(blockProps()
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .sound(SoundType.SPORE_BLOSSOM)
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.SPORE_BLOSSOM)
             .pushReaction(PushReaction.POPPED)
             .emissiveRendering(blockState -> blockState.getValue(PapayaFlowerBlock.LIT))
             .lightLevel(blockstate -> blockstate.getValue(PapayaFlowerBlock.LIT) ? 1 : 0)
     ));
     public static final RegistryHolder<Block> WALL_PAPAYA_FLOWER = register("wall_papaya_flower",() -> new WallPapayaFlowerBlock(copy(PAPAYA_FLOWER.get())));
 
-    public static final RegistryHolder<Block> PAPAYA_SAPLING = register("papaya_sapling",() ->new SaplingBlock(ModFeatures.PAPAYA, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)));
-    public static final RegistryHolder<Block> PAPAYA_CROP = register("papaya_crop",() ->new PapayaCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> PAPAYA_SAPLING = register("papaya_sapling",() ->new SaplingBlock(ModFeatures.PAPAYA, blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)));
+    public static final RegistryHolder<Block> PAPAYA_CROP = register("papaya_crop",() ->new PapayaCropBlock(blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.CROP).pushReaction(PushReaction.POPPED)));
 
     public static final RegistryHolder<Block> STACKABLE_PAPAYA = register("stackable_papaya",() -> new StackablePapayaBlock(copy(ModBlocks.LIME_BLOCK.get()), () -> ModItems.PAPAYA.get()));
     public static final RegistryHolder<Block> STACKABLE_RAW_PAPAYA = register("stackable_raw_papaya",() -> new StackablePapayaBlock(copy(ModBlocks.LIME_BLOCK.get()),() -> ModItems.RAW_PAPAYA.get()));
@@ -540,13 +540,13 @@ public class ModBlocks {
     public static final RegistryHolder<Block> DURIAN_SLICE_FEAST = register("durian_slice_feast",createDurianSliceFeastBlock());
 
     public static RegistryHolder<Block> registerCabinet(String id){
-        RegistryHolder<Block> block = register(id, cabinetBlock(() -> blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
+        RegistryHolder<Block> block = register(id, cabinetBlock(() -> blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
         CABINET.add(block);
         return block;
     }
 
     public static RegistryHolder<Block> registerCrate(String id){
-        RegistryHolder<Block> block = register(id,() -> new Block(copy(Blocks.OAK_PLANKS).destroyTime(2.0f).explosionResistance(3.0f).sound(SoundType.WOOD)));
+        RegistryHolder<Block> block = register(id,() -> new Block(copy(Blocks.OAK_PLANKS).destroyTime(2.0f).explosionResistance(3.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
         CRATES.add(block);
         return block;
     }
@@ -563,7 +563,7 @@ public class ModBlocks {
     private static Block log(MapColor top, MapColor side) {
         return new RotatedPillarBlock(blockProps()
                 .mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? top : side)
-                .instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava());
+                .instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava());
     }
 
     private static Block flowerPot(Block plant) {

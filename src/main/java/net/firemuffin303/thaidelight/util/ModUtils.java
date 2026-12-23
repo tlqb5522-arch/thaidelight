@@ -136,7 +136,7 @@ public class ModUtils {
     }
 
     public static int getColor(ItemStack itemStack) {
-        return DyedItemColor.getOrDefault(itemStack, DyeColor.WHITE.getTextureDiffuseColor());
+        return DyedItemColor.getOrDefault(itemStack, net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE));
     }
 
 

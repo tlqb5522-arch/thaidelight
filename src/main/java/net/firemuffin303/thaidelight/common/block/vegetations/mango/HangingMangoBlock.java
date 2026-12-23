@@ -162,7 +162,7 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
 
     @Override
     public FluidState getFluidState(BlockState blockState) {
-        return (Boolean)blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+        return (Boolean)blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     private static boolean shouldFall(BlockState blockState){

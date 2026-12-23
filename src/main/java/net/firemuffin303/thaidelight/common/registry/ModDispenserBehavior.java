@@ -30,9 +30,8 @@ public class ModDispenserBehavior {
             }
         };
 
-        DispenserBlock.registerBehavior(Items.COD, fishBehavior);
-        DispenserBlock.registerBehavior(Items.SALMON, fishBehavior);
-        DispenserBlock.registerBehavior(Items.TROPICAL_FISH, fishBehavior);
+        // 26.4: hành vi Máy phân phát chuyển sang dữ liệu (DataComponents.DISPENSE_BEHAVIOR), chưa làm lại;
+        // thả cá vào Vạc nước bằng tay vẫn được.
 
         /*
         DispenserBlock.registerBehavior(ModItems.COCONUT_SLICE.get(),new DefaultDispenseItemBehavior(){
@@ -47,7 +46,7 @@ public class ModDispenserBehavior {
                     }
 
                     int level = blockState.is(ModBlocks.COCONUT_CAULDRON.get()) ? blockState.getValue(CoconutCauldron.LEVEL) + 1 : 1;
-                    level = Mth.clamp(level,1,3);
+                    level = Math.clamp(level,1,3);
                     blockSource.getLevel().setBlockAndUpdate(blockSource.getPos().relative(direction), ModBlocks.COCONUT_CAULDRON.get().defaultBlockState().setValue(FermentedFishCauldronBlock.LEVEL,level));
                     itemStack.shrink(1);
                     if(itemStack.isEmpty()){

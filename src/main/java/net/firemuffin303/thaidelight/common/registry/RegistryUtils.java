@@ -199,7 +199,7 @@ public class RegistryUtils {
 
         for (DyeColor dye : dyes) {
             ItemStack dyed = new ItemStack(ModItems.KHANOM_CHAN.get());
-            dyed.set(DataComponents.DYED_COLOR, new DyedItemColor(dye.getTextureDiffuseColor()));
+            dyed.set(DataComponents.DYED_COLOR, new DyedItemColor(net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(dye)));
             output.accept(dyed);
         }
 
@@ -208,7 +208,7 @@ public class RegistryUtils {
 
         for (DyeColor dye : dyes) {
             ItemStack dyed = new ItemStack(ModItems.COCONUT_MILK_ICE_CREAM.get());
-            dyed.set(DataComponents.DYED_COLOR, new DyedItemColor(dye.getTextureDiffuseColor()));
+            dyed.set(DataComponents.DYED_COLOR, new DyedItemColor(net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(dye)));
             output.accept(dyed);
         }
     }

@@ -35,7 +35,7 @@ public class CoconutPieBlock extends PieBlock {
 
         if(itemStack.is(Items.HONEY_BOTTLE)){
             level.setBlock(pos, ModBlocks.HONEY_COCONUT_PIE.get().defaultBlockState().setValue(BITES,state.getValue(BITES)).setValue(FACING,state.getValue(FACING)), 3);
-            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.PLAYERS, 0.8F, 0.8F);
+            level.playSound(null, pos, SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value(), SoundSource.PLAYERS, 0.8F, 0.8F);
             player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
             player.setItemInHand(hand, ItemUtils.createFilledResult(itemStack,player,new ItemStack(Items.GLASS_BOTTLE)));
 

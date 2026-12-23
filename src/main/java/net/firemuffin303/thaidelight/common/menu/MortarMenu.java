@@ -55,23 +55,23 @@ public class MortarMenu extends AbstractContainerMenu {
         };
 
 
-        this.addSlot(new Slot(this.craftSlots, 0, 39, 26));
-        this.addSlot(new Slot(this.craftSlots, 1, 57, 26));
-        this.addSlot(new Slot(this.craftSlots, 2, 39, 44));
-        this.addSlot(new Slot(this.craftSlots, 3, 57, 44));
+        this.addSlot(new Slot(this.craftSlots, 0, 39, 26, Slot.Section.INPUT));
+        this.addSlot(new Slot(this.craftSlots, 1, 57, 26, Slot.Section.INPUT));
+        this.addSlot(new Slot(this.craftSlots, 2, 39, 44, Slot.Section.INPUT));
+        this.addSlot(new Slot(this.craftSlots, 3, 57, 44, Slot.Section.INPUT));
 
-        this.addSlot(new Slot(this.craftSlots, 4, 84, 54));
+        this.addSlot(new Slot(this.craftSlots, 4, 84, 54, Slot.Section.INPUT));
         this.addSlot(new MortarResultSlot(this.player, this.craftSlots, this.resultContainer, 5, 124, 35));
 
 
         for(int j = 0; j < 3; ++j) {
             for(int k = 0; k < 9; ++k) {
-                this.addSlot(new Slot(inventory, k + j * 9 + 9, 8 + k * 18, 84 + j * 18));
+                this.addSlot(new Slot(inventory, k + j * 9 + 9, 8 + k * 18, 84 + j * 18, Slot.Section.INVENTORY));
             }
         }
 
         for(int j = 0; j < 9; ++j) {
-            this.addSlot(new Slot(inventory, j, 8 + j * 18, 142));
+            this.addSlot(new Slot(inventory, j, 8 + j * 18, 142, Slot.Section.HOTBAR));
         }
     }
 
@@ -176,7 +176,7 @@ public class MortarMenu extends AbstractContainerMenu {
         protected Container craftSlots;
         protected Player player;
         public MortarResultSlot(Player player, Container craftingContainer, Container container, int i, int j, int k) {
-            super(container,i,j,k);
+            super(container,i,j,k, Slot.Section.RESULT);
             this.craftSlots = craftingContainer;
             this.player = player;
         }

@@ -3,7 +3,6 @@ package net.firemuffin303.thaidelight.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.firemuffin303.thaidelight.ThaiDelight;
 import net.firemuffin303.thaidelight.client.sceens.MortarScreen;
 import net.firemuffin303.thaidelight.common.block.cauldron.FermentedFishCauldronBlock;
@@ -55,7 +54,7 @@ public class ThaiDelightClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        MenuScreens.register(ModMenuType.MORTAR, MortarScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register((net.minecraft.core.WritableRegistry<net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<?, ?>>) net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN, ModMenuType.MORTAR, MortarScreen::new);
 
         BlockColorRegistry.register(List.of(FOLIAGE), ModBlocks.DURIAN_LEAVES.get(), ModBlocks.MANGO_LEAVES.get());
         BlockColorRegistry.register(List.of(FERMENTED_FISH_WATER), ModBlocks.FERMENTED_FISH_CAULDRON.get());
@@ -71,7 +70,7 @@ public class ThaiDelightClient implements ClientModInitializer {
         ModelLayerLocation chestLayer = new ModelLayerLocation(ThaiDelight.modid("chest_boat/" + wood), "main");
         ModelLayerRegistry.registerModelLayer(boatLayer, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(chestLayer, BoatModel::createChestBoatModel);
-        EntityRendererRegistry.register(boat, context -> new BoatRenderer(context, boatLayer));
-        EntityRendererRegistry.register(chestBoat, context -> new BoatRenderer(context, chestLayer));
+        net.minecraft.client.renderer.entity.EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, boat, context -> new BoatRenderer(context, boatLayer));
+        net.minecraft.client.renderer.entity.EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, chestBoat, context -> new BoatRenderer(context, chestLayer));
     }
 }

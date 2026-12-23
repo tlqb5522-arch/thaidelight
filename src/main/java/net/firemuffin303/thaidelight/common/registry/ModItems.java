@@ -101,8 +101,8 @@ public class ModItems {
     public static final RegistryHolder<Item> DURIAN_SIGN = register("durian_sign",() ->new StandingAndWallBlockItem(ModBlocks.DURIAN_SIGN.get(), ModBlocks.DURIAN_WALL_SIGN.get(), Direction.DOWN, itemProps().stacksTo(16).signText().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> DURIAN_HANGING_SIGN = register("durian_hanging_sign",() ->new HangingSignItem(ModBlocks.DURIAN_HANGING_SIGN.get(), ModBlocks.DURIAN_WALL_HANGING_SIGN.get(), itemProps().stacksTo(16).signText().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> DURIAN_CABINET = register("durian_cabinet",() ->new BlockItem(ModBlocks.DURIAN_CABINET.get(), itemProps().useBlockDescriptionPrefix()));
-    public static final RegistryHolder<Item> DURIAN_BOAT = register("durian_boat",() -> new BoatItem(ModEntityTypes.DURIAN_BOAT, itemProps().stacksTo(1)));
-    public static final RegistryHolder<Item> DURIAN_CHEST_BOAT = register("durian_chest_boat",() -> new BoatItem(ModEntityTypes.DURIAN_CHEST_BOAT, itemProps().stacksTo(1)));
+    public static final RegistryHolder<Item> DURIAN_BOAT = register("durian_boat",() -> new BoatItem(itemProps().stacksTo(1).spawns(ModEntityTypes.DURIAN_BOAT)));
+    public static final RegistryHolder<Item> DURIAN_CHEST_BOAT = register("durian_chest_boat",() -> new BoatItem(itemProps().stacksTo(1).spawns(ModEntityTypes.DURIAN_CHEST_BOAT)));
 
     public static final RegistryHolder<Item> DURIAN_PEEL = registerFlatItem("durian_peel",() ->new Item(itemProps()));
     public static final RegistryHolder<Item> DURIAN_PEEL_BLOCK = register("durian_peel_block",() ->new BlockItem(ModBlocks.DURIAN_PEEL_BLOCK.get(), itemProps().useBlockDescriptionPrefix()));
@@ -128,8 +128,8 @@ public class ModItems {
     public static final RegistryHolder<Item> COCONUT_SIGN = register("coconut_sign",() ->new StandingAndWallBlockItem(ModBlocks.COCONUT_SIGN.get(), ModBlocks.COCONUT_WALL_SIGN.get(), Direction.DOWN, itemProps().stacksTo(16).signText().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> COCONUT_HANGING_SIGN = register("coconut_hanging_sign",() ->new HangingSignItem(ModBlocks.COCONUT_HANGING_SIGN.get(), ModBlocks.COCONUT_WALL_HANGING_SIGN.get(), itemProps().stacksTo(16).signText().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> COCONUT_CABINET = register("coconut_cabinet",() ->new BlockItem(ModBlocks.COCONUT_CABINET.get(), itemProps().useBlockDescriptionPrefix()));
-    public static final RegistryHolder<Item> COCONUT_BOAT = register("coconut_boat",() -> new BoatItem(ModEntityTypes.COCONUT_BOAT, itemProps().stacksTo(1)));
-    public static final RegistryHolder<Item> COCONUT_CHEST_BOAT = register("coconut_chest_boat",() -> new BoatItem(ModEntityTypes.COCONUT_CHEST_BOAT, itemProps().stacksTo(1)));
+    public static final RegistryHolder<Item> COCONUT_BOAT = register("coconut_boat",() -> new BoatItem(itemProps().stacksTo(1).spawns(ModEntityTypes.COCONUT_BOAT)));
+    public static final RegistryHolder<Item> COCONUT_CHEST_BOAT = register("coconut_chest_boat",() -> new BoatItem(itemProps().stacksTo(1).spawns(ModEntityTypes.COCONUT_CHEST_BOAT)));
 
     public static final RegistryHolder<Item> COCONUT = register("coconut",() ->new CoconutItem(itemProps()));
     public static final RegistryHolder<Item> STRIPPED_COCONUT = register("stripped_coconut",() ->new BlockItem(ModBlocks.STRIPPED_COCONUT.get(), itemProps().useBlockDescriptionPrefix()));
@@ -156,8 +156,8 @@ public class ModItems {
     public static final RegistryHolder<Item> MANGO_SIGN = register("mango_sign",() ->new StandingAndWallBlockItem(ModBlocks.MANGO_SIGN.get(), ModBlocks.MANGO_WALL_SIGN.get(), Direction.DOWN, itemProps().stacksTo(16).signText().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> MANGO_HANGING_SIGN = register("mango_hanging_sign",() ->new HangingSignItem(ModBlocks.MANGO_HANGING_SIGN.get(), ModBlocks.MANGO_WALL_HANGING_SIGN.get(), itemProps().stacksTo(16).signText().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> MANGO_CABINET = register("mango_cabinet",() ->new BlockItem(ModBlocks.MANGO_CABINET.get(), itemProps().useBlockDescriptionPrefix()));
-    public static final RegistryHolder<Item> MANGO_BOAT = register("mango_boat",() -> new BoatItem(ModEntityTypes.MANGO_BOAT, itemProps().stacksTo(1)));
-    public static final RegistryHolder<Item> MANGO_CHEST_BOAT = register("mango_chest_boat",() -> new BoatItem(ModEntityTypes.MANGO_CHEST_BOAT, itemProps().stacksTo(1)));
+    public static final RegistryHolder<Item> MANGO_BOAT = register("mango_boat",() -> new BoatItem(itemProps().stacksTo(1).spawns(ModEntityTypes.MANGO_BOAT)));
+    public static final RegistryHolder<Item> MANGO_CHEST_BOAT = register("mango_chest_boat",() -> new BoatItem(itemProps().stacksTo(1).spawns(ModEntityTypes.MANGO_CHEST_BOAT)));
 
     public static final RegistryHolder<Item> MANGO_SLICE = registerFlatItem("mango_slice",() ->new Item(itemProps().food(ModFoods.MANGO_SLICE.food(), ModFoods.MANGO_SLICE.consumable())));
 

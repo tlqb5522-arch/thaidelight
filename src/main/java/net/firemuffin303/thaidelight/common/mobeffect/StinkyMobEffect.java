@@ -26,7 +26,7 @@ public class StinkyMobEffect extends MobEffect {
 
             List<ServerPlayer> playerList = serverLevel.getEntitiesOfClass(ServerPlayer.class,aabb);
             for (ServerPlayer serverPlayer : playerList){
-                if(!livingEntity.is(serverPlayer)){
+                if(livingEntity != serverPlayer){
                     serverPlayer.addEffect(new MobEffectInstance(ModMobEffects.APPETITE_LOSS,5*20,i));
                 }
 

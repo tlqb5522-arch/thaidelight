@@ -7,13 +7,13 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 public class ModBlockSetTypes {
-    public static final BlockSetType DURIAN_BLOCK_SET = BlockSetTypeBuilder.copyOf(BlockSetType.OAK).build(ThaiDelight.modid("durian"));
-    public static final BlockSetType MANGO_BLOCK_SET = BlockSetTypeBuilder.copyOf(BlockSetType.OAK).build(ThaiDelight.modid("mango"));
-    public static final BlockSetType COCONUT_BLOCK_SET = BlockSetTypeBuilder.copyOf(BlockSetType.OAK).build(ThaiDelight.modid("coconut"));
+    public static final BlockSetType DURIAN_BLOCK_SET = BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build();
+    public static final BlockSetType MANGO_BLOCK_SET = BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build();
+    public static final BlockSetType COCONUT_BLOCK_SET = BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build();
 
-    public static final WoodType DURIAN_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).register(ThaiDelight.modid("durian"), DURIAN_BLOCK_SET);
-    public static final WoodType MANGO_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).register(ThaiDelight.modid("mango"), MANGO_BLOCK_SET);
-    public static final WoodType COCONUT_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).register(ThaiDelight.modid("coconut"), COCONUT_BLOCK_SET);
+    public static final WoodType DURIAN_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).build(ThaiDelight.modid("durian"), DURIAN_BLOCK_SET);
+    public static final WoodType MANGO_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).build(ThaiDelight.modid("mango"), MANGO_BLOCK_SET);
+    public static final WoodType COCONUT_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).build(ThaiDelight.modid("coconut"), COCONUT_BLOCK_SET);
 
     public static void init() {
     }

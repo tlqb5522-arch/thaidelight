@@ -88,7 +88,7 @@ public class MortarBlock extends HorizontalDirectionalBlock implements SimpleWat
     }
 
     public FluidState getFluidState(BlockState blockState) {
-        return (Boolean)blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+        return (Boolean)blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     static{
