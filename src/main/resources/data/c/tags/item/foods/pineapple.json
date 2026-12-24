@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "#c:foods/fruits/pineapple",
+      "required": false
+    },
+    {
       "id": "fishofthieves:crownless_pineapple",
       "required": false
     },
