@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "flowering=false": {
       "model": "muffins_thaidelight:block/mango_leaves"
+    },
+    "flowering=true": {
+      "model": "muffins_thaidelight:block/mango_leaves_flowering"
     }
   }
 }

@@ -6,7 +6,11 @@ import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.block.FallableExtension;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
 import net.firemuffin303.thaidelight.common.registry.ModItems;
+import net.firemuffin303.thaidelight.common.block.vegetations.FallenFruit;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -43,6 +47,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class HangingMangoBlock extends FallingBlock implements SimpleWaterloggedBlock, BonemealableBlock, FallableExtension {
+    private static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/knife"));
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -99,6 +104,16 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (blockState.getValue(AGE) == 1 && itemStack.is(KNIVES)) {
+            // Xoài xanh: cầm dao cắt
+            if (level instanceof ServerLevel serverLevel) {
+                popResource(serverLevel, blockPos, new ItemStack(ModItems.GREEN_MANGO.get()));
+                serverLevel.playSound(null, blockPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.1F);
+                serverLevel.setBlock(blockPos, blockState.setValue(AGE, 0), 2);
+                itemStack.hurtAndBreak(1, player, interactionHand.asEquipmentSlot());
+            }
+            return InteractionResult.SUCCESS;
+        }
         return itemStack.is(Items.BONE_MEAL) && blockState.getValue(AGE) < 2 ? InteractionResult.PASS : super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
@@ -137,6 +152,12 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         if(blockState.getValue(AGE) < 2 && randomSource.nextInt(7) == 0 && serverLevel.getBlockState(blockPos.above()).is(ModBlocks.MANGO_LEAVES.get())){
             serverLevel.setBlock(blockPos,blockState.cycle(AGE),2);
+        } else if (blockState.getValue(AGE) == 2 && randomSource.nextInt(8) == 0 && serverLevel.getBlockState(blockPos.above()).is(ModBlocks.MANGO_LEAVES.get())) {
+            // Quả chín để lâu thì tự rụng
+            ItemStack rotten = FallenFruit.rollRotten(randomSource);
+            popResource(serverLevel, blockPos, rotten.isEmpty() ? new ItemStack(ModItems.mango()) : rotten);
+            serverLevel.playSound(null, blockPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 0.6F, 0.7F);
+            serverLevel.removeBlock(blockPos, false);
         }
     }
 

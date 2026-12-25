@@ -288,5 +288,7 @@
   "block.muffins_thaidelight.brown_candle_durian_cake": "Durian Cake with Brown Candle",
   "block.muffins_thaidelight.green_candle_durian_cake": "Durian Cake with Green Candle",
   "block.muffins_thaidelight.red_candle_durian_cake": "Durian Cake with Red Candle",
-  "block.muffins_thaidelight.black_candle_durian_cake": "Durian Cake with Black Candle"
+  "block.muffins_thaidelight.black_candle_durian_cake": "Durian Cake with Black Candle",
+  "item.muffins_thaidelight.green_mango": "Green Mango",
+  "tooltip.muffins_thaidelight.green_mango": "Cut with a knife while still green"
 }

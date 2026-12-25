@@ -127,6 +127,7 @@ public class ThaiDelight implements ModInitializer {
             context.modify(ModItems.PAPAYA_SAPLING.get(), builder -> builder.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW)));
             context.modify(ModItems.PEPPER.get(), builder -> builder.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
             context.modify(ModItems.LIME.get(), builder -> builder.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+            context.modify(ModItems.GREEN_MANGO.get(), builder -> builder.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
             context.modify(ModItems.RAW_PAPAYA.get(), builder -> builder.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
             context.modify(ModItems.PAPAYA.get(), builder -> builder.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
             context.modify(ModItems.SLICED_LIME.get(), builder -> builder.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));

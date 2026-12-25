@@ -166,6 +166,9 @@ public class ModItems {
     public static final RegistryHolder<Item> PAPAYA_FLOWER = register("papaya_flower",() ->new PapayaFlowerItem(itemProps()));
     public static final RegistryHolder<Item> SLICED_PAPAYA = registerFlatItem("papaya_slice",() ->new Item(itemProps().food(ModFoods.SLICED_PAPAYA.food(), ModFoods.SLICED_PAPAYA.consumable())));
     public static final RegistryHolder<Item> RAW_PAPAYA = registerFlatItem("raw_papaya",() ->new BlockItem(ModBlocks.STACKABLE_RAW_PAPAYA.get(), itemProps().food(ModFoods.RAW_PAPAYA.food(), ModFoods.RAW_PAPAYA.consumable())));
+    public static final RegistryHolder<Item> GREEN_MANGO = registerFlatItem("green_mango",() ->new Item(itemProps().food(ModFoods.RAW_PAPAYA.food(), ModFoods.RAW_PAPAYA.consumable())
+            .component(net.minecraft.core.component.DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(java.util.List.of(
+                    net.minecraft.network.chat.Component.translatable("tooltip.muffins_thaidelight.green_mango").withStyle(style -> style.withItalic(false).withColor(net.minecraft.ChatFormatting.GRAY)))))));
     public static final RegistryHolder<Item> RAW_PAPAYA_SLICE = registerFlatItem("raw_papaya_slice",() ->new Item(itemProps().food(ModFoods.SLICED_UNRIPE_PAPAYA.food(), ModFoods.SLICED_UNRIPE_PAPAYA.consumable())));
     public static final RegistryHolder<Item> PAPAYA_LOG = register("papaya_log",() ->new BlockItem(ModBlocks.PAPAYA_LOG.get(), itemProps().useBlockDescriptionPrefix()));
     public static final RegistryHolder<Item> STRIPPED_PAPAYA_LOG = register("stripped_papaya_log",() ->new BlockItem(ModBlocks.STRIPPED_PAPAYA_LOG.get(), itemProps().useBlockDescriptionPrefix()));
