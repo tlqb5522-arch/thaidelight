@@ -288,5 +288,7 @@
   "block.muffins_thaidelight.brown_candle_durian_cake": "Bánh sầu riêng cắm nến nâu",
   "block.muffins_thaidelight.green_candle_durian_cake": "Bánh sầu riêng cắm nến xanh lá",
   "block.muffins_thaidelight.red_candle_durian_cake": "Bánh sầu riêng cắm nến đỏ",
-  "block.muffins_thaidelight.black_candle_durian_cake": "Bánh sầu riêng cắm nến đen"
+  "block.muffins_thaidelight.black_candle_durian_cake": "Bánh sầu riêng cắm nến đen",
+  "item.muffins_thaidelight.green_mango": "Xoài xanh",
+  "tooltip.muffins_thaidelight.green_mango": "Hái bằng dao lúc quả còn xanh"
 }

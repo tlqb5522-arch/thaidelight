@@ -5,6 +5,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.serialization.MapCodec;
 import net.firemuffin303.thaidelight.common.registry.ModBlocks;
 import net.firemuffin303.thaidelight.common.registry.ModItems;
+import net.firemuffin303.thaidelight.common.block.vegetations.FallenFruit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -137,6 +138,16 @@ public class HangingDurianBlock extends FallingBlock implements SimpleWaterlogge
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         if(blockState.getValue(AGE) < 1 && randomSource.nextInt(7) == 0 && serverLevel.getBlockState(blockPos.above()).is(ModBlocks.DURIAN_LEAVES.get())){
             serverLevel.setBlock(blockPos,blockState.cycle(AGE),2);
+        } else if (blockState.getValue(AGE) == 1 && randomSource.nextInt(8) == 0 && serverLevel.getBlockState(blockPos.below()).isAir()) {
+            // Quả chín để lâu thì tự rụng; quả hỏng thì chỉ rơi ra Quả hỏng
+            ItemStack rotten = FallenFruit.rollRotten(randomSource);
+            if (rotten.isEmpty()) {
+                this.harvest(serverLevel, blockPos, blockState, null);
+            } else {
+                popResource(serverLevel, blockPos, rotten);
+                if (serverLevel.getBlockState(blockPos.above()).is(ModBlocks.DURIAN_LEAVES.get())) this.setFlower(serverLevel, blockPos, null);
+                else serverLevel.removeBlock(blockPos, false);
+            }
         }
     }
 
