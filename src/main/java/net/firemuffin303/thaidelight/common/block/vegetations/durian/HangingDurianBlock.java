@@ -140,7 +140,7 @@ public class HangingDurianBlock extends FallingBlock implements SimpleWaterlogge
             serverLevel.setBlock(blockPos,blockState.cycle(AGE),2);
         } else if (blockState.getValue(AGE) == 1 && randomSource.nextInt(8) == 0 && serverLevel.getBlockState(blockPos.below()).isAir()) {
             // Quả chín để lâu thì tự rụng; quả hỏng thì chỉ rơi ra Quả hỏng
-            ItemStack rotten = FallenFruit.rollRotten(randomSource);
+            ItemStack rotten = FallenFruit.rollRotten(randomSource, ModBlocks.DURIAN_BLOCK.get());
             if (rotten.isEmpty()) {
                 this.harvest(serverLevel, blockPos, blockState, null);
             } else {
