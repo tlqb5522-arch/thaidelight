@@ -154,7 +154,7 @@ public class HangingMangoBlock extends FallingBlock implements SimpleWaterlogged
             serverLevel.setBlock(blockPos,blockState.cycle(AGE),2);
         } else if (blockState.getValue(AGE) == 2 && randomSource.nextInt(8) == 0 && serverLevel.getBlockState(blockPos.above()).is(ModBlocks.MANGO_LEAVES.get())) {
             // Quả chín để lâu thì tự rụng
-            ItemStack rotten = FallenFruit.rollRotten(randomSource);
+            ItemStack rotten = FallenFruit.rollRotten(randomSource, ModItems.mango());
             popResource(serverLevel, blockPos, rotten.isEmpty() ? new ItemStack(ModItems.mango()) : rotten);
             serverLevel.playSound(null, blockPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 0.6F, 0.7F);
             serverLevel.removeBlock(blockPos, false);
